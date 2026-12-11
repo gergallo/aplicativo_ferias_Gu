@@ -1,0 +1,1513 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Férias do Gustavo</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#2f7cf6">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<style>
+/* Layout: mapa de aventura — cartões "adesivo" com contorno grosso e sombra dura, navegação por abas (fundo da tela no celular) */
+:root{
+  --bg:#e7f4ff; --paper:#ffffff; --ink:#1b2a4a; --muted:#56658a; --line:#c9def4;
+  --sun:#ffc53d; --coral:#ff6b5b; --leaf:#22a874; --sky:#2f7cf6; --grape:#7d55e8;
+  --sun-soft:#fff2c9; --coral-soft:#ffe1dd; --leaf-soft:#d6f5e8; --sky-soft:#dbe9ff; --grape-soft:#ebe3ff;
+  --shadow:#1b2a4a;
+  --f-display:"Baloo 2","Trebuchet MS","Segoe UI Black","Arial Rounded MT Bold",system-ui,sans-serif;
+  --f-hand:"Gochi Hand","Comic Sans MS","Chalkboard SE",cursive;
+  --f-body:"Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --r:16px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0e1830; --paper:#16233f; --ink:#eef4ff; --muted:#a3b3d4; --line:#2b3c62;
+  --sun:#ffcf5c; --coral:#ff8577; --leaf:#3cc890; --sky:#5b9bff; --grape:#a283ff;
+  --sun-soft:#3a3216; --coral-soft:#40221f; --leaf-soft:#173a2e; --sky-soft:#1c2f57; --grape-soft:#2b2352;
+  --shadow:#050a16; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --bg:#0e1830; --paper:#16233f; --ink:#eef4ff; --muted:#a3b3d4; --line:#2b3c62;
+  --sun:#ffcf5c; --coral:#ff8577; --leaf:#3cc890; --sky:#5b9bff; --grape:#a283ff;
+  --sun-soft:#3a3216; --coral-soft:#40221f; --leaf-soft:#173a2e; --sky-soft:#1c2f57; --grape-soft:#2b2352;
+  --shadow:#050a16; color-scheme:dark }
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.5;
+  background-image:radial-gradient(circle at 1px 1px, var(--line) 1.2px, transparent 0);background-size:22px 22px}
+h1,h2,h3{font-family:var(--f-display);line-height:1.1;margin:0;text-wrap:balance}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--sky)}
+.wrap{max-width:1040px;margin:0 auto;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:16px 120px}
+
+/* Header */
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px}
+.brand svg{flex:none}
+.brand h1{font-size:1.7rem;letter-spacing:-.01em}
+.brand small{display:block;font-family:var(--f-body);font-size:.85rem;color:var(--muted);font-weight:400}
+.who{font-size:.85rem;color:var(--muted);display:flex;align-items:center;gap:8px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--leaf);display:inline-block}
+.dot.off{background:var(--sun)}
+
+/* Tabs */
+.tabs{display:flex;flex-wrap:wrap;gap:10px 8px;margin:18px 0 20px;padding:4px 2px 8px}
+.tab{display:flex;align-items:center;gap:6px;border:2px solid var(--ink);background:var(--paper);border-radius:999px;padding:8px 14px;font-family:var(--f-display);font-weight:700;font-size:1rem;cursor:pointer;white-space:nowrap;box-shadow:3px 3px 0 var(--shadow);transition:transform .12s}
+.tab:hover{transform:translateY(-2px)}
+.tab[aria-selected="true"]{background:var(--sun);color:#1b2a4a}
+.tab svg{width:28px;height:28px;flex:none}
+.tab:hover svg{animation-duration:.9s}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-3px) rotate(-6deg)}}
+@media (max-width:720px){
+  .tabs{flex-wrap:nowrap;position:fixed;left:0;right:0;bottom:0;margin:0;z-index:20;background:var(--paper);border-top:2px solid var(--ink);
+    padding:6px max(6px, env(safe-area-inset-right, 0px)) calc(6px + env(safe-area-inset-bottom, 0px)) max(6px, env(safe-area-inset-left, 0px));gap:2px;justify-content:space-between;overflow:visible}
+  .tab{flex:1;flex-direction:column;gap:0;border:0;box-shadow:none;padding:6px 0;font-size:.6rem;letter-spacing:-.02em;overflow:hidden;text-overflow:ellipsis;border-radius:12px;min-width:0}
+  .tab:hover{transform:none}
+  .tab svg{width:30px;height:30px}
+}
+
+/* Cards */
+.card{background:var(--paper);border:2px solid var(--ink);border-radius:var(--r);box-shadow:5px 5px 0 var(--shadow);padding:18px;min-width:0}
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.sec-h{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:28px 0 12px}
+.sec-h h2{font-size:1.5rem}
+.sec-h p{margin:2px 0 0;color:var(--muted);font-size:.92rem;max-width:60ch}
+.muted{color:var(--muted)}
+.small{font-size:.85rem}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--ink);background:var(--paper);border-radius:12px;padding:8px 14px;font-weight:700;cursor:pointer;box-shadow:3px 3px 0 var(--shadow);transition:transform .1s, box-shadow .1s}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--shadow)}
+.btn.pri{background:var(--coral);color:#fff}
+.btn.sun{background:var(--sun);color:#1b2a4a}
+.btn.ghost{box-shadow:none;border-color:var(--line)}
+.btn.sm{padding:4px 10px;font-size:.85rem;border-radius:10px}
+.iconbtn{border:0;background:transparent;cursor:pointer;padding:6px;border-radius:8px;color:var(--muted)}
+.iconbtn:hover{background:var(--sky-soft);color:var(--ink)}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+
+/* Hero */
+.hero{position:relative;overflow:hidden;background:var(--sky);color:#fff;padding:22px}
+.hero h2{font-size:clamp(1.6rem,5vw,2.6rem)}
+.hero .big{font-family:var(--f-display);font-weight:800;font-size:clamp(3.2rem,12vw,5.5rem);line-height:.9;color:var(--sun)}
+.hero p{margin:6px 0 0;max-width:46ch;opacity:.95}
+.route{margin-top:18px;position:relative}
+.route > svg{width:100%;height:auto;display:block}
+
+@keyframes fly{from{transform:translateX(0)}to{transform:translateX(12px)}}
+@media (prefers-reduced-motion: reduce){.plane,.wiggle{animation:none!important}}
+
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.stat{padding:14px}
+.stat b{display:block;font-family:var(--f-display);font-size:1.9rem;line-height:1;font-variant-numeric:tabular-nums}
+.stat span{font-size:.85rem;color:var(--muted)}
+.bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:var(--leaf);border-radius:99px}
+
+/* Chips */
+.chip{display:inline-flex;align-items:center;gap:4px;font-size:.78rem;font-weight:700;padding:2px 9px;border-radius:99px;border:1.5px solid currentColor;white-space:nowrap}
+.c-leaf{color:var(--leaf);background:var(--leaf-soft)}
+.c-sun{color:#9a6a00;background:var(--sun-soft)}
+:root[data-theme="dark"] .c-sun{color:var(--sun)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .c-sun{color:var(--sun)}}
+.c-coral{color:var(--coral);background:var(--coral-soft)}
+.c-sky{color:var(--sky);background:var(--sky-soft)}
+.c-grape{color:var(--grape);background:var(--grape-soft)}
+.c-muted{color:var(--muted);background:transparent}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+
+/* Trips timeline */
+.leg{display:grid;grid-template-columns:62px 1fr auto;gap:12px;align-items:start;padding:14px 0;border-top:2px dashed var(--line)}
+.leg:first-child{border-top:0}
+.leg .badge{width:54px;height:54px;border-radius:14px;border:2px solid var(--ink);display:grid;place-items:center}
+.leg .badge svg{width:40px;height:40px}
+.leg h3{font-size:1.15rem}
+.leg .meta{font-size:.88rem;color:var(--muted);margin-top:2px}
+.leg .fields{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.86rem;margin-top:6px}
+.leg .fields span b{font-weight:700}
+.trip-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.trip-head h3{font-size:1.35rem}
+@media (max-width:480px){.leg{grid-template-columns:46px 1fr}.leg .badge{width:44px;height:44px}.leg .acts{grid-column:2}}
+
+/* Board (agenda) */
+.week{margin-bottom:18px}
+.week h3{font-size:1rem;color:var(--muted);font-family:var(--f-body);font-weight:700;margin:0 0 8px;text-transform:uppercase;letter-spacing:.06em}
+.board{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px}
+.day{position:relative;text-align:left;border:2px solid var(--ink);border-radius:14px;background:var(--paper);padding:10px;min-height:118px;cursor:pointer;box-shadow:3px 3px 0 var(--shadow);display:flex;flex-direction:column;gap:4px;transition:transform .12s}
+.day:hover{transform:rotate(-1.2deg) translateY(-2px)}
+.day .dn{font-family:var(--f-display);font-weight:800;font-size:1.6rem;line-height:1;font-variant-numeric:tabular-nums}
+.day .dw{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700}
+.day .pl{font-size:.82rem;line-height:1.3;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.day.we{background:var(--sun-soft)}
+.day.hol{background:var(--coral-soft)}
+.day.trip{background:var(--sky-soft)}
+.day.today{outline:3px solid var(--coral);outline-offset:2px}
+.day .tag{position:absolute;top:8px;right:8px}
+.day .who-tag{margin-top:auto}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:.82rem;color:var(--muted);margin-bottom:12px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;border:1.5px solid var(--ink);vertical-align:-2px;margin-right:4px}
+
+/* Passeios */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.fbtn{border:2px solid var(--ink);background:var(--paper);border-radius:99px;padding:4px 12px;font-size:.85rem;font-weight:700;cursor:pointer}
+.fbtn[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.pcard{display:flex;flex-direction:column;gap:8px;position:relative}
+.pcard:nth-child(3n+1){transform:rotate(-.5deg)}
+.pcard:nth-child(3n+2){transform:rotate(.4deg)}
+.pcard h3{font-size:1.2rem;padding-right:34px}
+.pcard .place{font-size:.85rem;color:var(--muted)}
+.pcard p{margin:0;font-size:.9rem}
+.pcard .foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:8px;border-top:2px dashed var(--line);flex-wrap:wrap}
+.heart{border:2px solid var(--ink);background:var(--paper);border-radius:99px;padding:3px 10px;cursor:pointer;font-weight:700;display:inline-flex;gap:4px;align-items:center;font-size:.85rem}
+.heart.on{background:var(--coral);color:#fff}
+.pcard .edit{position:absolute;top:10px;right:10px}
+
+/* Checklist */
+.cl-group{margin-bottom:6px}
+.cl-group h3{font-size:1.15rem;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.cl{list-style:none;margin:0;padding:0}
+.cl li{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-top:1.5px dashed var(--line)}
+.cl li:first-child{border-top:0}
+.cbox{appearance:none;flex:none;width:24px;height:24px;border:2px solid var(--ink);border-radius:7px;background:var(--paper);cursor:pointer;display:grid;place-items:center;margin-top:1px}
+.cbox:checked{background:var(--leaf)}
+.cbox:checked::after{content:"";width:10px;height:5px;border:3px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+.cl li.done .tx{text-decoration:line-through;color:var(--muted)}
+.cl .tx{flex:1;min-width:0}
+.cl .tx small{display:block;color:var(--muted)}
+
+/* Guide */
+.guide details{border-top:2px dashed var(--line);padding:10px 0}
+.guide details:first-of-type{border-top:0}
+.guide summary{font-family:var(--f-display);font-weight:700;font-size:1.15rem;cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px}
+.guide summary::-webkit-details-marker{display:none}
+.guide summary::before{content:"+";display:inline-grid;place-items:center;width:24px;height:24px;border:2px solid var(--ink);border-radius:7px;font-family:var(--f-body);flex:none}
+.guide details[open] summary::before{content:"–";background:var(--sun);color:#1b2a4a}
+.guide ul{margin:8px 0 0;padding-left:20px}
+.guide li{margin:4px 0;max-width:72ch}
+.note{background:var(--sun-soft);border:2px solid var(--ink);border-radius:12px;padding:10px 12px;font-size:.9rem;margin-top:10px}
+
+/* Profile */
+.kv{display:grid;grid-template-columns:minmax(120px,38%) 1fr;gap:6px 12px;font-size:.92rem}
+.kv dt{color:var(--muted);font-weight:700}
+.kv dd{margin:0;min-width:0;overflow-wrap:anywhere;white-space:pre-wrap}
+
+/* Mural */
+.compose{display:flex;gap:8px;flex-wrap:wrap}
+.compose textarea{flex:1 1 260px;min-height:70px;border:2px solid var(--ink);border-radius:12px;padding:10px;background:var(--paper);resize:vertical}
+.notes{columns:3 240px;column-gap:16px;margin-top:16px}
+.post{break-inside:avoid;margin-bottom:16px;padding:14px;border:2px solid var(--ink);border-radius:6px 16px 16px 16px;box-shadow:4px 4px 0 var(--shadow);position:relative}
+.post:nth-child(4n+1){background:var(--sun-soft);transform:rotate(-1deg)}
+.post:nth-child(4n+2){background:var(--sky-soft);transform:rotate(.8deg)}
+.post:nth-child(4n+3){background:var(--leaf-soft);transform:rotate(-.4deg)}
+.post:nth-child(4n){background:var(--grape-soft);transform:rotate(1deg)}
+.post p{margin:6px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.post .by{font-size:.78rem;color:var(--muted);font-weight:700;display:flex;justify-content:space-between;gap:6px}
+
+/* Table */
+.tbl-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{text-align:left;padding:8px 6px;border-bottom:1.5px dashed var(--line)}
+th{font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tfoot td{font-weight:700;border-bottom:0}
+
+/* Modal */
+.scrim{position:fixed;inset:0;background:rgba(10,20,40,.55);z-index:50;display:grid;place-items:center;padding:16px max(16px, env(safe-area-inset-right, 0px)) 16px max(16px, env(safe-area-inset-left, 0px))}
+.modal{width:min(560px,100%);max-height:calc(100% - 32px);overflow:auto;background:var(--paper);border:2px solid var(--ink);border-radius:20px;box-shadow:6px 6px 0 var(--shadow);padding:20px}
+.modal h2{font-size:1.4rem;margin-bottom:12px}
+.form{display:grid;gap:12px}
+.form label{display:grid;gap:4px;font-weight:700;font-size:.88rem}
+.form input,.form select,.form textarea{border:2px solid var(--ink);border-radius:10px;padding:8px 10px;background:var(--paper);font-weight:400;min-width:0;width:100%}
+.form textarea{min-height:80px;resize:vertical}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:440px){.row2{grid-template-columns:1fr}}
+.mact{display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap;margin-top:6px}
+.mact .r{display:flex;gap:8px;margin-left:auto}
+
+/* ---- Fotos ---- */
+.fhead{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.fcount{font-family:var(--f-hand);font-size:1.5rem;color:var(--coral);transform:rotate(-2deg);display:inline-block}
+.wall{columns:4 210px;column-gap:22px;padding:14px 4px 4px}
+.polaroid{break-inside:avoid;display:block;width:100%;margin:0 0 28px;background:#fffdf8;border:0;padding:12px 12px 14px;cursor:pointer;text-align:left;position:relative;
+  box-shadow:0 2px 0 rgba(27,42,74,.15),4px 6px 14px rgba(27,42,74,.22);transition:transform .2s ease;color:#1b2a4a}
+.polaroid:nth-child(5n+1){transform:rotate(-2.2deg)}
+.polaroid:nth-child(5n+2){transform:rotate(1.6deg)}
+.polaroid:nth-child(5n+3){transform:rotate(-.8deg)}
+.polaroid:nth-child(5n+4){transform:rotate(2.4deg)}
+.polaroid:nth-child(5n){transform:rotate(-1.4deg)}
+.polaroid:hover{transform:rotate(0) scale(1.04);z-index:2}
+.polaroid .ph{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;background:#e9eef7;border:1px solid rgba(27,42,74,.12)}
+.polaroid .noph{display:grid;place-items:center;width:100%;aspect-ratio:4/5;background:repeating-linear-gradient(45deg,var(--sun-soft) 0 14px,#fff7dc 14px 28px);border:1px solid rgba(27,42,74,.12)}
+.polaroid .noph svg{width:64px;height:64px}
+.polaroid .cap{font-family:var(--f-hand);font-size:1.35rem;line-height:1.1;margin-top:10px;overflow-wrap:anywhere}
+.polaroid .sub{font-size:.78rem;color:#56658a;margin-top:4px;display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.tape{position:absolute;top:-12px;left:50%;width:84px;height:24px;transform:translateX(-50%) rotate(-4deg);opacity:.85;border-left:2px dashed rgba(255,255,255,.6);border-right:2px dashed rgba(255,255,255,.6)}
+.polaroid:nth-child(3n+1) .tape{background:var(--coral);transform:translateX(-50%) rotate(3deg)}
+.polaroid:nth-child(3n+2) .tape{background:var(--sky)}
+.polaroid:nth-child(3n) .tape{background:var(--leaf);transform:translateX(-50%) rotate(-7deg)}
+.stk{position:absolute;right:-10px;top:30px;font-size:2rem;line-height:1;transform:rotate(14deg);filter:drop-shadow(1px 2px 0 rgba(27,42,74,.35))}
+.mood{position:absolute;left:18px;top:20px;background:#fff;border:2px solid #1b2a4a;border-radius:99px;padding:1px 8px;font-size:.75rem;font-weight:700}
+.dropzone{display:grid;place-items:center;gap:6px;border:3px dashed var(--ink);border-radius:16px;padding:16px;text-align:center;background:var(--sun-soft);cursor:pointer;min-height:150px;position:relative;overflow:hidden}
+.dropzone img{max-height:240px;width:auto;border-radius:8px}
+.dropzone input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.togs{display:flex;flex-wrap:wrap;gap:6px}
+.tog{display:inline-flex}
+.tog input{position:absolute;opacity:0;pointer-events:none}
+.tog span{border:2px solid var(--ink);border-radius:99px;padding:3px 12px;font-weight:700;font-size:.85rem;cursor:pointer;background:var(--paper)}
+.tog input:checked+span{background:var(--sun);color:#1b2a4a}
+.tog input:focus-visible+span{outline:3px solid var(--sky);outline-offset:2px}
+.stkpick{display:flex;flex-wrap:wrap;gap:6px}
+.stkpick .tog span{font-size:1.4rem;padding:2px 8px}
+.detail{width:min(760px,100%)}
+.detail .big{display:block;width:100%;max-height:62vh;object-fit:contain;background:#111;border-radius:12px}
+.detail .dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:14px}
+.detail .dbox{border:2px dashed var(--line);border-radius:12px;padding:10px 12px;min-width:0}
+.detail .dbox b{display:block;font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.detail .dbox p{margin:4px 0 0;white-space:pre-wrap;overflow-wrap:anywhere}
+.detail .quote{font-family:var(--f-hand);font-size:1.6rem;line-height:1.2;color:var(--coral);margin:12px 0 0}
+.detail .dtitle{font-family:var(--f-hand);font-size:2rem;line-height:1.1;margin:12px 0 4px}
+.upl{font-size:.85rem;color:var(--muted)}
+
+.plink{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;border:2px solid var(--ink);border-radius:99px;padding:4px 12px 4px 8px;font-weight:700;font-size:.85rem;text-decoration:none;color:#fff;box-shadow:2px 2px 0 var(--shadow)}
+.plink.ig{background:linear-gradient(45deg,#f9a825,#e1306c 50%,#833ab4)}
+.plink.tt{background:#111}
+.plink.yt{background:#e53935}
+.plink.web{background:var(--sky)}
+.plink:hover{transform:translateY(-1px)}
+
+.gcard .trip-head h3{font-size:1.15rem}
+td.over{color:var(--coral);font-weight:700}
+td.paid{color:var(--leaf);font-weight:700}
+.resrow td{color:var(--muted);font-style:italic}
+.fuelres{border:2px solid var(--ink);border-radius:14px;background:var(--leaf-soft);padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.fuelres b{font-family:var(--f-display);font-size:2rem;line-height:1;font-variant-numeric:tabular-nums}
+.fuelres span{font-size:.88rem;color:var(--muted)}
+
+.carbox{grid-column:1/-1;min-width:0;margin-top:4px;border:2px solid var(--ink);border-radius:14px;background:var(--sun-soft);padding:12px;display:grid;gap:10px}
+.cb-title{display:flex;align-items:center;gap:8px;font-family:var(--f-display);font-size:1.1rem}
+.cb-title .ic{width:34px;height:34px}
+.cstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.cstats div{background:var(--paper);border:2px solid var(--ink);border-radius:10px;padding:6px 8px;min-width:0}
+.cstats div.hi{background:var(--leaf-soft)}
+.cstats b{display:block;font-family:var(--f-display);font-size:1.15rem;line-height:1.1;font-variant-numeric:tabular-nums}
+.cstats span{font-size:.72rem;color:var(--muted)}
+.cfuel{background:var(--paper);border:2px solid var(--ink);border-radius:10px;padding:8px 10px;font-size:.88rem}
+.cf-row{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.cfuel .bar{margin-top:6px}
+.txt-over{color:var(--coral)} .txt-ok{color:var(--leaf)}
+.cb-acts{display:flex;flex-wrap:wrap;gap:6px}
+.ctbl{font-size:.82rem;background:var(--paper);border-radius:10px}
+.ctbl th,.ctbl td{padding:6px 6px}
+.ctbl thead th{padding-top:10px}
+.ctbl tr.tot td{font-family:var(--f-display);font-size:1rem;border-top:2px solid var(--ink)}
+
+.dropzone{cursor:default}
+.picks{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pick{position:relative;display:flex!important;flex-direction:column;align-items:center;gap:4px!important;border:2px solid var(--ink);border-radius:14px;padding:10px 6px;cursor:pointer;box-shadow:3px 3px 0 var(--shadow);text-align:center;font-size:.85rem}
+.pick .ic{width:40px;height:40px}
+.pick input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+.pk-cam{background:var(--sun-soft)} .pk-self{background:var(--coral-soft)} .pk-gal{background:var(--sky-soft)}
+.pick:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--shadow)}
+.pick:focus-within{outline:3px solid var(--sky);outline-offset:2px}
+.fbtns{display:flex;flex-wrap:wrap;gap:8px}
+.fbtns .btn .ic{width:24px;height:24px}
+
+.wishadd{display:grid;gap:12px;background:var(--sun-soft)}
+.wtipos{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px}
+.wtipo{display:flex;flex-direction:column;align-items:center;gap:2px;border:2px solid var(--ink);border-radius:14px;background:var(--paper);padding:8px 4px;cursor:pointer;font-weight:700;font-size:.8rem;box-shadow:2px 2px 0 var(--shadow)}
+.wtipo .ic{width:36px;height:36px}
+.wtipo[aria-checked="true"]{background:var(--wbg);outline:3px solid var(--coral);outline-offset:1px;transform:translateY(-2px)}
+.wform{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.wform input{flex:1 1 220px;min-width:0;border:2px solid var(--ink);border-radius:12px;padding:10px 12px;background:var(--paper);font-size:1rem}
+.wstars{display:flex;gap:2px}
+.wstar{border:0;background:transparent;font-size:1.7rem;line-height:1;cursor:pointer;color:var(--line);padding:2px}
+.wstar.on{color:var(--sun);text-shadow:0 0 0 var(--ink),1px 1px 0 var(--ink)}
+.wcounts{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 10px}
+.wcard{display:flex;flex-direction:column;gap:8px;position:relative;background:var(--wbg)}
+.wcard .edit{position:absolute;top:8px;right:8px}
+.wcard.done{opacity:.75}
+.wcard.done .wtxt{text-decoration:line-through;text-decoration-color:var(--leaf);text-decoration-thickness:3px}
+.wtop{display:flex;gap:10px;align-items:flex-start;padding-right:30px}
+.wic{width:52px;height:52px;flex:none;border:2px solid var(--ink);border-radius:50%;background:var(--paper);display:grid;place-items:center;transform:rotate(-6deg)}
+.wic .ic{width:36px;height:36px}
+.wtype{font-size:.72rem;text-transform:uppercase;letter-spacing:.07em;font-weight:700;color:var(--muted)}
+.wtxt{font-family:var(--f-hand);font-size:1.45rem;line-height:1.15;margin:2px 0 0;overflow-wrap:anywhere}
+.wcard .foot{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:8px;border-top:2px dashed var(--line)}
+.wacts{display:flex;gap:6px;flex-wrap:wrap}
+
+/* ===== Ícones animados ===== */
+.ic{overflow:visible}
+.ic :is(.cloud,.moon,.twk,.puff,.csun,.shadow,.wstar,.cherry,.bow,.lens,.flash,.dot3,.small,.coin,.kern,.globe,.wave){transform-box:fill-box;transform-origin:center}
+.ic-plane{animation:a-fly 3.2s ease-in-out infinite}
+.ic-plane .cloud{animation:a-drift 3.2s ease-in-out infinite}
+.ic-car{animation:a-bump 1.4s ease-in-out infinite}
+.ic-car .speed{stroke-dasharray:4 3;animation:a-dash .5s linear infinite}
+.ic-bed .moon{animation:a-rock 4s ease-in-out infinite}
+.ic-bed .twk{animation:a-blink 1.8s ease-in-out infinite}
+.ic-star{animation:a-twinkle 2.6s ease-in-out infinite}
+.ic-house .puff{opacity:0;animation:a-puff 2.6s ease-out infinite}
+.ic-house .p2{animation-delay:1.3s}
+.ic-calendar .csun{animation:a-spin 8s linear infinite}
+.ic-pin{animation:a-drop 2.4s ease-in-out infinite}
+.ic-pin .shadow{animation:a-shadow 2.4s ease-in-out infinite}
+.ic-care{animation:a-beat 1.6s ease-in-out infinite}
+.ic-wish .wstar{animation:a-wstar 2s ease-in-out infinite}
+.ic-wish .trail{stroke-dasharray:6 4;animation:a-dash 1s linear infinite}
+.ic-wish .t2{animation-duration:.8s}
+.ic-icecream{transform-origin:50% 92%;animation:a-sway 2.4s ease-in-out infinite}
+.ic-icecream .cherry{animation:a-hop 1.2s ease-in-out infinite}
+.ic-gift{animation:a-shake 3s ease-in-out infinite}
+.ic-gift .bow{animation:a-bow 3s ease-in-out infinite}
+.ic-camera{animation:a-snap 3s ease-in-out infinite}
+.ic-camera .flash{animation:a-flash 3s ease-in-out infinite}
+.ic-camera .lens{animation:a-blink 3s ease-in-out infinite}
+.ic-bubble .dot3{animation:a-type 1.2s ease-in-out infinite}
+.ic-bubble .d2{animation-delay:.15s}.ic-bubble .d3{animation-delay:.3s}
+.ic-clipboard .chk{stroke-dasharray:20;animation:a-draw 3.2s ease-in-out infinite}
+.ic-clipboard .c2{animation-delay:.5s}
+.ic-ticket{animation:a-wiggle 2.8s ease-in-out infinite}
+.ic-hearts{animation:a-beat 1.8s ease-in-out infinite}
+.ic-hearts .small{animation:a-float 1.8s ease-in-out infinite}
+.ic-piggy{animation:a-oink 3s ease-in-out infinite}
+.ic-piggy .coin{animation:a-coin 3s ease-in infinite}
+.ic-tree{transform-origin:50% 95%;animation:a-sway 3.4s ease-in-out infinite}
+.ic-museum{animation:a-bob 3s ease-in-out infinite}
+.ic-popcorn .kern{animation:a-pop 1.6s ease-in-out infinite}
+.ic-popcorn .k2{animation-delay:.25s}.ic-popcorn .k3{animation-delay:.5s}
+.ic-beach .bsun{transform-box:view-box;transform-origin:33px 13px;animation:a-spin 9s linear infinite}
+.ic-beach .wave{animation:a-wave 2.2s ease-in-out infinite}
+.ic-balloon{animation:a-balloon 3.2s ease-in-out infinite}
+.ic-passport .globe{animation:a-globe 3s ease-in-out infinite}
+.ic-passport{animation:a-wiggle 3.6s ease-in-out infinite}
+.ic-suitcase{transform-origin:50% 95%;animation:a-roll 2.6s ease-in-out infinite}
+.iconbtn:hover .ic-pencil,.iconbtn:focus-visible .ic-pencil{animation:a-write .5s ease-in-out 2}
+/* ritmo diferente em listas, para nada pular ao mesmo tempo */
+.grid>:nth-child(4n+2) .ic,.tabs>:nth-child(4n+2) .ic,.stats>:nth-child(4n+2) .ic{animation-delay:-.7s}
+.grid>:nth-child(4n+3) .ic,.tabs>:nth-child(4n+3) .ic,.stats>:nth-child(4n+3) .ic{animation-delay:-1.4s}
+.grid>:nth-child(4n) .ic,.tabs>:nth-child(4n) .ic,.stats>:nth-child(4n) .ic{animation-delay:-2.1s}
+.tab[aria-selected="true"] .ic{animation-duration:1.4s;filter:drop-shadow(0 2px 0 rgba(27,42,74,.25))}
+.empty .ic{width:100%;height:auto}
+
+@keyframes a-fly{0%,100%{transform:translate(0,0) rotate(0)}25%{transform:translate(2px,-3px) rotate(-5deg)}50%{transform:translate(0,-1px) rotate(0)}75%{transform:translate(-2px,-2px) rotate(3deg)}}
+@keyframes a-drift{0%,100%{transform:translateX(0);opacity:1}50%{transform:translateX(-5px);opacity:.4}}
+@keyframes a-bump{0%,40%,100%{transform:translateY(0)}10%{transform:translateY(-2.5px) rotate(-2deg)}20%{transform:translateY(0)}30%{transform:translateY(-1px)}}
+@keyframes a-dash{to{stroke-dashoffset:-14}}
+@keyframes a-rock{0%,100%{transform:rotate(-10deg)}50%{transform:rotate(10deg)}}
+@keyframes a-blink{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.25;transform:scale(.6)}}
+@keyframes a-twinkle{0%,100%{transform:rotate(0) scale(1)}20%{transform:rotate(18deg) scale(1.15)}40%{transform:rotate(0) scale(1)}}
+@keyframes a-puff{0%{opacity:0;transform:translate(0,2px) scale(.5)}20%{opacity:1}100%{opacity:0;transform:translate(3px,-9px) scale(1.4)}}
+@keyframes a-spin{to{transform:rotate(360deg)}}
+@keyframes a-drop{0%,55%,100%{transform:translateY(0)}15%{transform:translateY(-7px)}30%{transform:translateY(0) scaleY(.92)}38%{transform:translateY(-2px)}46%{transform:translateY(0)}}
+@keyframes a-shadow{0%,55%,100%{transform:scaleX(1);opacity:.18}15%{transform:scaleX(.6);opacity:.08}}
+@keyframes a-beat{0%,50%,100%{transform:scale(1)}10%{transform:scale(1.16)}20%{transform:scale(1)}30%{transform:scale(1.1)}}
+@keyframes a-wstar{0%,100%{transform:translate(0,0) rotate(0)}50%{transform:translate(2px,-3px) rotate(14deg) scale(1.08)}}
+@keyframes a-sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+@keyframes a-hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes a-shake{0%,70%,100%{transform:rotate(0)}75%{transform:rotate(-9deg)}80%{transform:rotate(9deg)}85%{transform:rotate(-6deg)}90%{transform:rotate(5deg)}95%{transform:rotate(-2deg)}}
+@keyframes a-bow{0%,70%,100%{transform:scale(1)}80%{transform:scale(1.25)}90%{transform:scale(.95)}}
+@keyframes a-snap{0%,78%,100%{transform:scale(1)}82%{transform:scale(.9)}88%{transform:scale(1.06)}}
+@keyframes a-flash{0%,78%,100%{opacity:0;transform:scale(.3) rotate(0)}84%{opacity:1;transform:scale(1.3) rotate(45deg)}92%{opacity:0;transform:scale(.6) rotate(90deg)}}
+@keyframes a-type{0%,60%,100%{transform:translateY(0)}30%{transform:translateY(-3px)}}
+@keyframes a-draw{0%{stroke-dashoffset:20}30%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:0;opacity:0}}
+@keyframes a-wiggle{0%,60%,100%{transform:rotate(0)}70%{transform:rotate(-8deg)}80%{transform:rotate(7deg)}90%{transform:rotate(-3deg)}}
+@keyframes a-float{0%,100%{transform:translate(0,0) rotate(0)}50%{transform:translate(1px,-4px) rotate(12deg)}}
+@keyframes a-oink{0%,55%,100%{transform:rotate(0)}62%{transform:rotate(-5deg) scale(1.04)}70%{transform:rotate(4deg)}78%{transform:rotate(0)}}
+@keyframes a-coin{0%{transform:translateY(-8px);opacity:0}15%{transform:translateY(-8px);opacity:1}50%{transform:translateY(5px);opacity:1}58%,100%{transform:translateY(7px);opacity:0}}
+@keyframes a-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+@keyframes a-pop{0%,60%,100%{transform:translateY(0) scale(1)}25%{transform:translateY(-5px) scale(1.12)}}
+@keyframes a-wave{0%,100%{transform:translateX(0)}50%{transform:translateX(-3px)}}
+@keyframes a-balloon{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-4px) rotate(3deg)}}
+@keyframes a-globe{0%,100%{transform:scaleX(1)}50%{transform:scaleX(-1)}}
+@keyframes a-roll{0%,100%{transform:translateX(0) rotate(0)}25%{transform:translateX(-2px) rotate(-4deg)}75%{transform:translateX(2px) rotate(4deg)}}
+@keyframes a-write{0%,100%{transform:rotate(0)}25%{transform:rotate(-14deg) translateY(-1px)}75%{transform:rotate(10deg)}}
+@media (prefers-reduced-motion: reduce){.ic,.ic *{animation:none!important}.ic-house .puff,.ic-piggy .coin{opacity:1}.ic-house .puff{opacity:0}}
+
+.gp-bob{animation:gp-bob 2.4s ease-in-out infinite}
+.gp-kid{transform-box:fill-box;transform-origin:50% 100%;animation:gp-kid 1.8s ease-in-out infinite}
+.gp-puffs .pf{transform-box:fill-box;transform-origin:center;animation:gp-puff 1.2s ease-out infinite;opacity:0}
+.gp-puffs .pf2{animation-delay:.3s}.gp-puffs .pf3{animation-delay:.6s}
+@keyframes gp-bob{0%,100%{transform:translateY(0) rotate(0)}30%{transform:translateY(-5px) rotate(-2deg)}70%{transform:translateY(3px) rotate(1.5deg)}}
+@keyframes gp-kid{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-3px) rotate(-5deg)}50%{transform:translateY(-1px) rotate(0)}75%{transform:translateY(-3px) rotate(5deg)}}
+@keyframes gp-puff{0%{opacity:.9;transform:translateX(0) scale(.6)}100%{opacity:0;transform:translateX(-16px) scale(1.4)}}
+@media (prefers-reduced-motion: reduce){.gp-bob,.gp-kid,.gp-puffs .pf{animation:none!important}}
+
+.tl{margin-top:8px;border:2px solid var(--line);border-radius:12px;overflow:hidden}
+.tl-row{display:grid;grid-template-columns:24px 78px 1fr;gap:8px;align-items:baseline;padding:6px 10px;font-size:.88rem}
+.tl-row+.tl-row{border-top:2px dashed var(--line)}
+.tl-row:first-child{background:var(--sky-soft)}
+.tl-row:last-child{background:var(--leaf-soft)}
+.tl-ic{font-size:1.05rem;line-height:1}
+.tl-lab{font-weight:700;font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.tl-v{min-width:0;font-variant-numeric:tabular-nums}
+.form label[hidden]{display:none}
+.tl-when{white-space:nowrap;margin-right:6px}
+.tl-v small{display:block;color:var(--muted);overflow-wrap:anywhere}
+@media (max-width:420px){.tl-row{grid-template-columns:24px 1fr}.tl-v{grid-column:2}}
+
+.who{flex-wrap:wrap}
+.who .eu{display:inline-flex;align-items:center;gap:4px}
+.who select{border:2px solid var(--ink);border-radius:8px;padding:1px 4px;background:var(--paper);font-weight:700}
+
+/* ---- Bilhetes ---- */
+.bt-next{border:2px solid var(--ink);background:var(--sun);color:#1b2a4a;border-radius:12px;padding:8px 12px;margin-bottom:14px;font-size:.95rem}
+.bt-grp{font-size:1.2rem;margin:18px 0 10px}
+.bt-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px}
+.bt{background:var(--paper);border:2.5px solid var(--ink);border-radius:20px;box-shadow:6px 6px 0 var(--shadow);overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.bt-head{display:flex;align-items:center;gap:10px;padding:12px 14px;background:var(--bt);color:#1b2a4a;border-bottom:2.5px solid var(--ink)}
+.bt-head .chip{margin-left:auto;background:#fff}
+.bt-ic{width:44px;height:44px;flex:none;background:#fff;border:2px solid #1b2a4a;border-radius:50%;display:grid;place-items:center}
+.bt-ic .ic{width:32px;height:32px}
+.bt-tipo{display:block;font-family:var(--f-display);font-size:1.1rem;line-height:1.1}
+.bt-tit{display:block;font-size:.82rem;opacity:.85;overflow-wrap:anywhere}
+.bt-code{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:14px 16px 10px;background:var(--bts)}
+.bt-code .bt-rot{width:100%}
+.bt-cod{font-family:ui-monospace,"SF Mono",Consolas,"Roboto Mono",monospace;font-weight:800;font-size:clamp(1.9rem,8vw,2.6rem);letter-spacing:.12em;line-height:1;overflow-wrap:anywhere;user-select:all}
+.bt-cod i{font-family:var(--f-body);font-size:1rem;letter-spacing:0;font-weight:400}
+.bt-rot{font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.bt-perf{height:0;border-top:3px dashed var(--line);margin:0 18px;position:relative}
+.bt-perf::before,.bt-perf::after{content:"";position:absolute;top:-13px;width:22px;height:22px;border-radius:50%;background:var(--bg);border:2.5px solid var(--ink)}
+.bt-perf::before{left:-32px}.bt-perf::after{right:-32px}
+.bt-route{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:start;padding:14px 16px}
+.bt-end{display:flex;flex-direction:column;gap:2px;min-width:0}
+.bt-end:last-child{text-align:right;align-items:flex-end}
+.bt-iata{font-family:var(--f-display);font-weight:800;font-size:2.6rem;line-height:.95}
+.bt-lugar{font-weight:700;font-size:1rem;overflow-wrap:anywhere}
+.bt-hora{font-family:var(--f-display);font-weight:800;font-size:2rem;line-height:1;font-variant-numeric:tabular-nums;margin-top:4px;color:var(--ink)}
+.bt-data{font-size:.92rem;color:var(--muted)}
+.bt-mid{align-self:center;font-size:1.6rem;padding-top:14px}
+.bt-addr{padding:0 16px 12px;display:grid;gap:2px}
+.bt-addr b{font-size:1rem;overflow-wrap:anywhere}
+.bt-foot{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;padding:10px 16px 14px;border-top:2px dashed var(--line);font-size:.92rem}
+.bt-foot .btn{margin-left:auto}
+.bt-notas{margin:0;padding:0 18px 16px;white-space:pre-wrap;color:var(--muted)}
+.bt-full{position:fixed;inset:0;z-index:80;background:var(--bg);overflow:auto;display:grid;align-content:start;justify-items:center;gap:16px;
+  padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(24px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.bt-full .bt{width:min(720px,100%)}
+.bt-big .bt-cod{font-size:clamp(2.6rem,13vw,4.6rem)}
+.bt-big .bt-iata{font-size:clamp(2.8rem,12vw,4.4rem)}
+.bt-big .bt-hora{font-size:clamp(2.2rem,10vw,3.4rem)}
+.bt-big .bt-lugar{font-size:1.15rem}
+.bt-big .bt-data{font-size:1.05rem}
+.bt-close{font-size:1.1rem;padding:10px 26px}
+@media (max-width:340px){.bt-route{grid-template-columns:1fr;}.bt-end:last-child{text-align:left;align-items:flex-start}.bt-mid{padding:0;transform:rotate(90deg);justify-self:start}}
+
+.empty{text-align:center;padding:26px 16px;color:var(--muted);border:2px dashed var(--line);border-radius:16px}
+.banner{border:2px solid var(--ink);background:var(--sun-soft);border-radius:12px;padding:8px 12px;font-size:.88rem;margin-top:12px}
+.toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom, 0px));transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 16px;border-radius:12px;font-weight:700;z-index:60;box-shadow:3px 3px 0 var(--coral)}
+.pop{position:fixed;pointer-events:none;z-index:70;font-size:20px;animation:pop .9s ease-out forwards}
+@keyframes pop{from{opacity:1;transform:translate(0,0) scale(1)}to{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.6)}}
+.wiggle{display:inline-block;animation:wig 2.4s ease-in-out infinite}
+@keyframes wig{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+.next li{padding:8px 0;border-top:1.5px dashed var(--line);list-style:none;display:flex;gap:10px;align-items:baseline}
+.next{margin:0;padding:0}
+.next li:first-child{border-top:0}
+.next b{font-family:var(--f-display);min-width:58px;font-variant-numeric:tabular-nums}
+.ic{display:block;flex:none}
+.stat{display:grid;grid-template-columns:1fr auto;align-items:start;column-gap:8px}
+.stat .ic{width:44px;height:44px;grid-column:2;grid-row:1/3}
+.stat .bar{grid-column:1/-1}
+.pcard .ptop{display:flex;gap:12px;align-items:center;padding-right:30px}
+.pcard .ptop h3{padding-right:0}
+.pcard .pic{width:56px;height:56px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;flex:none;transform:rotate(-6deg)}
+.pcard .pic svg{width:38px;height:38px}
+.pcard:hover .pic{animation:bob .6s ease-in-out}
+.cl-group h3 .ic{width:34px;height:34px}
+.iconbtn .ic{width:24px;height:24px}
+.sec-h .ttl{display:flex;align-items:center;gap:10px}
+.sec-h .ttl .ic{width:42px;height:42px}
+@media (prefers-reduced-motion: reduce){.tab:hover svg,.pcard:hover .pic{animation:none}}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <svg width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="var(--sun)" stroke="var(--ink)" stroke-width="2.5"/><path d="M10 27 L38 17 L34 23 L40 26 L33 27 L28 34 L26 28 Z" fill="var(--coral)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/></svg>
+      <div><h1>Férias do Gustavo</h1><small>13 dez 2026 → 6 fev 2027 · Três Passos ⇄ São Bernardo</small></div>
+    </div>
+    <div class="who" id="who"><span class="dot off"></span> conectando…</div>
+  </header>
+  <div id="banner"></div>
+
+  <nav class="tabs" role="tablist" aria-label="Seções">
+    <button class="tab" role="tab" data-tab="inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Início</button>
+    <button class="tab" role="tab" data-tab="viagens"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 16l20-7-3 5 3 3-5-1-4 5-2-4z"/></svg>Viagens</button>
+    <button class="tab" role="tab" data-tab="bilhetes"><svg></svg>Bilhetes</button>
+    <button class="tab" role="tab" data-tab="agenda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Agenda</button>
+    <button class="tab" role="tab" data-tab="passeios"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Passeios</button>
+    <button class="tab" role="tab" data-tab="cuidados"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Cuidados</button>
+    <button class="tab" role="tab" data-tab="desejos"><svg></svg>Gu pediu</button>
+    <button class="tab" role="tab" data-tab="fotos"><svg></svg>Fotos</button>
+    <button class="tab" role="tab" data-tab="mural"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/></svg>Mural</button>
+  </nav>
+
+  <main id="view" aria-live="polite"></main>
+</div>
+<div id="modal-root"></div>
+
+<script>
+(() => {
+"use strict";
+// ---------- datas ----------
+const START = "2026-12-13", END = "2027-02-06", PICKUP = "2026-12-12";
+const HOL = {
+  "2026-12-24":"Véspera de Natal","2026-12-25":"Natal","2026-12-31":"Réveillon","2027-01-01":"Ano-Novo",
+  "2027-01-25":"Aniversário de SP"
+};
+const TRIPDAYS = {"2026-12-12":"Ida a Chapecó","2026-12-13":"Busca o Gustavo","2027-02-06":"Leva o Gustavo","2027-02-07":"Volta pra SP"};
+const WD = ["dom","seg","ter","qua","qui","sex","sáb"];
+const MES = ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
+const pd = s => { const [y,m,d]=s.split("-").map(Number); return new Date(y,m-1,d); };
+const iso = d => d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const fmtD = s => { if(!s) return "—"; const d=pd(s); return WD[d.getDay()]+", "+d.getDate()+" "+MES[d.getMonth()]; };
+const today = () => iso(new Date());
+const daysBetween = (a,b) => Math.round((pd(b)-pd(a))/86400000);
+const money = n => (Number(n)||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+// ---------- estado ----------
+const COLS = ["reservas","dias","passeios","checklist","contatos","mural","gastos","fotos","desejos"];
+const S = { desejos:[], fotos:[], reservas:[], dias:{}, passeios:[], checklist:[], contatos:[], mural:[], gastos:[], perfil:{} , loaded:false};
+let assets = null, fotoMes = "todos";
+const SEED = {"reservas": [], "dias": [], "passeios": [{"categoria": "parque", "cidade": "São Bernardo do Campo", "custo": "gratis", "dica": "Aquário de água doce com 38 m de vidro e mais de mil carpas, playground, chafariz e cachoeira artificial. Ótimo primeiro passeio: perto de casa e tranquilo.", "likes": [], "nome": "Parque Salvador Arena e o aquário de carpas", "sensorial": "calmo", "status": "quero", "id": "p01"}, {"categoria": "parque", "cidade": "São Bernardo do Campo (represa Billings)", "custo": "gratis", "dica": "Área verde grande na beira da represa. Vá em dia útil de manhã; no fim de semana enche.", "likes": [], "nome": "Parque Estoril", "sensorial": "moderado", "status": "ideia", "id": "p02"}, {"categoria": "parque", "cidade": "São Bernardo do Campo", "custo": "gratis", "dica": "Bom para piquenique e caminhada curta na sombra.", "likes": [], "nome": "Parque Chácara Silvestre", "sensorial": "calmo", "status": "ideia", "id": "p03"}, {"categoria": "parque", "cidade": "São Bernardo do Campo", "custo": "gratis", "dica": "Pista para skate, bike e patins. Leve bicicleta ou patinete e capacete.", "likes": [], "nome": "Parque Città di Marostica", "sensorial": "moderado", "status": "ideia", "id": "p04"}, {"categoria": "parque", "cidade": "São Bernardo do Campo", "custo": "pago", "dica": "Parque de diversões clássico com cerca de 40 atrações. Ingresso por passaporte (confira valores no site). Bom para um dia especial; vá na abertura, em dia útil.", "likes": [], "nome": "Cidade da Criança", "sensorial": "agitado", "status": "ideia", "id": "p05"}, {"categoria": "evento", "cidade": "Santo André (Vila Guiomar)", "custo": "gratis", "dica": "Programação de férias de janeiro com oficinas e brincadeiras, boa parte grátis. Confira a agenda no site do Sesc perto da data.", "likes": [], "nome": "Sesc Santo André: Queremos Férias!", "sensorial": "moderado", "status": "ideia", "id": "p06"}, {"categoria": "evento", "cidade": "São Caetano do Sul", "custo": "gratis", "dica": "Em janeiro o Sesc ocupa o parque com esportes, skate, patins e tênis de mesa, grátis. Confirme as datas de 2027 no site do Sesc.", "likes": [], "nome": "Sesc Verão no Parque Chico Mendes", "sensorial": "moderado", "status": "ideia", "id": "p07"}, {"categoria": "museu", "cidade": "Santo André", "custo": "barato", "dica": "Espaço de ciências interativo pertinho de casa. Confira horários e valores antes.", "likes": [], "nome": "Sabina Escola Parque do Conhecimento", "sensorial": "moderado", "status": "ideia", "id": "p08"}, {"categoria": "parque", "cidade": "Santo André (serra)", "custo": "gratis", "dica": "Vila ferroviária histórica no meio da neblina. Leve agasalho, vá cedo e evite feriados.", "likes": [], "nome": "Vila de Paranapiacaba", "sensorial": "calmo", "status": "ideia", "id": "p09"}, {"categoria": "museu", "cidade": "São Paulo (Parque Dom Pedro II)", "custo": "barato", "dica": "Mais de 200 instalações de ciência para mexer. Pode ser barulhento; vá na abertura. Tem dias de entrada grátis: confira no site antes de ir.", "likes": [], "nome": "Museu Catavento", "sensorial": "agitado", "status": "quero", "id": "p10"}, {"categoria": "museu", "cidade": "São Paulo (Ipiranga)", "custo": "gratis", "dica": "Grátis às quartas, no 1º domingo do mês e em 25/01. O ingresso grátis é retirado na bilheteria no dia e pode esgotar: chegue cedo.", "likes": [], "nome": "Museu do Ipiranga + Jardim da Independência", "sensorial": "moderado", "status": "ideia", "id": "p11"}, {"categoria": "museu", "cidade": "São Paulo (Ipiranga)", "custo": "gratis", "dica": "Bichos de todo tipo, ambiente silencioso. Fica colado no Museu do Ipiranga: dá para juntar os dois num dia.", "likes": [], "nome": "Museu de Zoologia da USP", "sensorial": "calmo", "status": "ideia", "id": "p12"}, {"categoria": "museu", "cidade": "São Paulo (Vila Mariana)", "custo": "gratis", "dica": "Pequeno e tranquilo, ótimo para quem curte bichos.", "likes": [], "nome": "Museu do Inseto", "sensorial": "calmo", "status": "ideia", "id": "p13"}, {"categoria": "cinema", "cidade": "Shopping Eldorado ou Shopping Vila Olímpia (SP)", "custo": "barato", "dica": "Sessões adaptadas para autistas: luz meio acesa, som mais baixo e liberdade para andar na sala. Cinemark marca como AZL (Ingresso Azul); Kinoplex chama de Kinoplex Azul. Bom para os dois meninos juntos.", "likes": [], "nome": "Sessão Azul de cinema", "sensorial": "calmo", "status": "quero", "id": "p14"}, {"categoria": "parque", "cidade": "São Paulo", "custo": "gratis", "dica": "Gramados, lago e bicicleta. Lá dentro, o Museu Afro Brasil costuma ser grátis às quartas.", "likes": [], "nome": "Parque Ibirapuera", "sensorial": "moderado", "status": "ideia", "id": "p15"}, {"categoria": "museu", "cidade": "São Paulo (Pacaembu)", "custo": "barato", "dica": "Interativo, com chute a gol. Costuma ser grátis às terças: confirme no site.", "likes": [], "nome": "Museu do Futebol", "sensorial": "moderado", "status": "ideia", "id": "p16"}, {"categoria": "parque", "cidade": "São Paulo (zona oeste)", "custo": "gratis", "dica": "Patos, galinhas e outros bichos andando soltos. Programa curto e calmo.", "likes": [], "nome": "Parque da Água Branca", "sensorial": "calmo", "status": "ideia", "id": "p17"}, {"categoria": "agua", "cidade": "Santos", "custo": "barato", "dica": "Gasto é só pedágio, combustível e lanche. Saia cedo em dia útil e fique só a manhã.", "likes": [], "nome": "Bate-volta na praia em Santos", "sensorial": "agitado", "status": "ideia", "id": "p18"}, {"categoria": "parque", "cidade": "Parque mais perto de casa", "custo": "gratis", "dica": "Toalha, frutas, bolhas gigantes feitas em casa (água, detergente e açúcar).", "likes": [], "nome": "Piquenique com bolhas de sabão", "sensorial": "calmo", "status": "ideia", "id": "p19"}, {"categoria": "casa", "cidade": "Em casa", "custo": "gratis", "dica": "Deixe ele escolher o filme e montar os 'ingressos'. Ótimo para dias de chuva.", "likes": [], "nome": "Cineminha em casa com pipoca", "sensorial": "calmo", "status": "ideia", "id": "p20"}, {"categoria": "casa", "cidade": "Em casa", "custo": "barato", "dica": "Receita com passo a passo em desenho. Cada um monta o seu.", "likes": [], "nome": "Cozinhar juntos: pizza ou biscoito", "sensorial": "calmo", "status": "ideia", "id": "p21"}, {"categoria": "casa", "cidade": "Em casa", "custo": "gratis", "dica": "Cabana de lençol, lanternas e histórias. Vira lembrança das férias.", "likes": [], "nome": "Acampamento na sala", "sensorial": "calmo", "status": "ideia", "id": "p22"}, {"categoria": "casa", "cidade": "Em casa ou no parque", "custo": "gratis", "dica": "Pistas com figuras funcionam bem para os dois meninos. O tesouro pode ser um gibi ou figurinhas.", "likes": [], "nome": "Caça ao tesouro com pistas em desenho", "sensorial": "calmo", "status": "ideia", "id": "p23"}, {"categoria": "agua", "cidade": "Em casa", "custo": "barato", "dica": "Para os dias de calor forte de janeiro.", "likes": [], "nome": "Piscininha e banho de mangueira", "sensorial": "moderado", "status": "ideia", "id": "p24"}, {"categoria": "cinema", "cidade": "São Bernardo do Campo", "custo": "gratis", "dica": "Silêncio, ar-condicionado e gibis. Bom para fazer a carteirinha dele.", "likes": [], "nome": "Biblioteca municipal / gibiteca", "sensorial": "calmo", "status": "ideia", "id": "p25"}, {"categoria": "agua", "cidade": "São Paulo (Ipiranga)", "custo": "pago", "dica": "Programa especial se sobrar orçamento. Compre online e vá na abertura.", "likes": [], "nome": "Aquário de São Paulo", "sensorial": "moderado", "status": "ideia", "id": "p26"}, {"categoria": "parque", "cidade": "Santo André", "custo": "gratis", "dica": "Muito verde, represa e trilhas curtas. Ótimo para o Enzo: espaço aberto e pouco barulho. Leve lanche e repelente.", "likes": [], "nome": "Parque do Pedroso", "sensorial": "calmo", "status": "ideia", "id": "p27"}, {"categoria": "parque", "cidade": "Santo André", "custo": "gratis", "dica": "Parque urbano com playground e pista para bicicleta e patinete. Bom para uma manhã curta.", "likes": [], "nome": "Parque Celso Daniel", "sensorial": "moderado", "status": "ideia", "id": "p28"}, {"categoria": "parque", "cidade": "São Paulo (zona leste)", "custo": "gratis", "dica": "Enorme, com lagos, aves e espaço de sobra para correr. Vá cedo; é longe, então faça disso o programa do dia.", "likes": [], "nome": "Parque Ecológico do Tietê", "sensorial": "calmo", "status": "ideia", "id": "p29"}, {"categoria": "parque", "cidade": "São Paulo (zona oeste)", "custo": "gratis", "dica": "Gramado gigante, playground e ciclovia. Dia útil de manhã é bem mais tranquilo.", "likes": [], "nome": "Parque Villa-Lobos", "sensorial": "moderado", "status": "ideia", "id": "p30"}, {"categoria": "evento", "cidade": "São Paulo (Campo Belo)", "custo": "gratis", "dica": "Pertinho da casa da Bruna. Ótimo para preparar o Gustavo para o voo de volta: mostrar como o avião pousa e decola. Leve abafador, o barulho é forte.", "likes": [], "nome": "Ver os aviões perto de Congonhas", "sensorial": "moderado", "status": "ideia", "id": "p31"}, {"categoria": "evento", "cidade": "São Paulo", "custo": "gratis", "dica": "Rua fechada para carros, artistas de rua e espaço para patinete. Movimentado: bom para o Gustavo, talvez cansativo para o Enzo. Vá cedo e fique pouco.", "likes": [], "nome": "Avenida Paulista aberta aos domingos", "sensorial": "agitado", "status": "ideia", "id": "p32"}, {"categoria": "museu", "cidade": "São Paulo", "custo": "barato", "dica": "Sessão no escuro com céu estrelado. Ótimo se o Gustavo curte espaço; confira horários e ingressos no site antes.", "likes": [], "nome": "Planetário do Ibirapuera", "sensorial": "moderado", "status": "ideia", "id": "p33"}, {"categoria": "parque", "cidade": "São Paulo (zona sul)", "custo": "pago", "dica": "Programa especial de dia inteiro. Compre online, vá na abertura e faça pausas na sombra.", "likes": [], "nome": "Zoológico de São Paulo", "sensorial": "moderado", "status": "ideia", "id": "p34"}, {"categoria": "evento", "cidade": "São Paulo", "custo": "gratis", "dica": "Em janeiro costuma ter programação infantil de férias, muita coisa gratuita. Veja a agenda no site do Sesc na semana.", "likes": [], "nome": "Sesc Vila Mariana ou Sesc Pompeia", "sensorial": "moderado", "status": "ideia", "id": "p35"}, {"categoria": "evento", "cidade": "Perto de casa", "custo": "barato", "dica": "Cores, cheiros e frutas novas. Cada menino escolhe uma fruta para provar em casa. Pastel no fim.", "likes": [], "nome": "Feira livre do bairro", "sensorial": "moderado", "status": "ideia", "id": "p36"}, {"categoria": "cinema", "cidade": "Shopping perto de casa", "custo": "gratis", "dica": "Ler gibis sentados no chão, com ar-condicionado. Bom refúgio em dia muito quente.", "likes": [], "nome": "Livraria com cantinho infantil", "sensorial": "calmo", "status": "ideia", "id": "p37"}, {"categoria": "parque", "cidade": "Parque Estoril ou campo aberto", "custo": "barato", "dica": "Pipa com linha comum (nunca cerol), longe de fios. Montar a pipa em casa antes vira outra atividade.", "likes": [], "nome": "Soltar pipa no parque", "sensorial": "calmo", "status": "ideia", "id": "p38"}, {"categoria": "casa", "cidade": "Em casa", "custo": "barato", "dica": "Farinha, sal, água, óleo e corante. Ótima atividade sensorial para o Enzo, e o Gustavo pode ajudar a fazer a receita.", "likes": [], "nome": "Massinha caseira colorida", "sensorial": "calmo", "status": "ideia", "id": "p39"}, {"categoria": "casa", "cidade": "Em casa", "custo": "barato", "dica": "Arroz tingido com corante, potinhos, colheres e brinquedos escondidos para achar. Acalma e prende a atenção.", "likes": [], "nome": "Caixa sensorial de arroz colorido", "sensorial": "calmo", "status": "ideia", "id": "p40"}, {"categoria": "casa", "cidade": "Em casa", "custo": "barato", "dica": "Cola branca e ativador (água boricada com bicarbonato). Supervisione e lave as mãos depois.", "likes": [], "nome": "Slime caseiro", "sensorial": "calmo", "status": "ideia", "id": "p41"}, {"categoria": "casa", "cidade": "Em casa ou quintal", "custo": "barato", "dica": "Rolo de papel kraft no chão, tinta guache, mãos e pés. Pendure a obra na parede depois.", "likes": [], "nome": "Pintura gigante no chão", "sensorial": "calmo", "status": "ideia", "id": "p42"}, {"categoria": "casa", "cidade": "Em casa", "custo": "barato", "dica": "Plantar no começo das férias e acompanhar crescer. Ele pode levar a muda de volta para Três Passos.", "likes": [], "nome": "Horta de vaso e feijão no algodão", "sensorial": "calmo", "status": "ideia", "id": "p43"}, {"categoria": "casa", "cidade": "Em casa", "custo": "gratis", "dica": "Caixas grandes de mercado, fita e canetinha. Rende vários dias de brincadeira.", "likes": [], "nome": "Foguete ou castelo de caixa de papelão", "sensorial": "calmo", "status": "ideia", "id": "p44"}, {"categoria": "casa", "cidade": "Em casa", "custo": "gratis", "dica": "Almofadas, cadeiras e fita no chão. Gasta energia em dia de chuva. Cronometrar deixa mais divertido.", "likes": [], "nome": "Circuito de obstáculos na sala", "sensorial": "moderado", "status": "ideia", "id": "p45"}, {"categoria": "casa", "cidade": "Em casa", "custo": "gratis", "dica": "Garrafas com um pouco de água e areia, pintadas pelos meninos. Placar no papel.", "likes": [], "nome": "Boliche de garrafa PET", "sensorial": "moderado", "status": "ideia", "id": "p46"}, {"categoria": "casa", "cidade": "Em casa", "custo": "barato", "dica": "Peixinhos de papel com clipe e vara de palito com ímã. Funciona bem para o Enzo.", "likes": [], "nome": "Pescaria magnética de papel", "sensorial": "calmo", "status": "ideia", "id": "p47"}, {"categoria": "casa", "cidade": "Em casa", "custo": "gratis", "dica": "Luz apagada, lanterna e bichos com as mãos ou recortes de papel. Ótimo antes de dormir.", "likes": [], "nome": "Teatro de sombras com lanterna", "sensorial": "calmo", "status": "ideia", "id": "p48"}, {"categoria": "casa", "cidade": "Em casa", "custo": "barato", "dica": "Suco ou fruta batida em forminha. Cada um escolhe o sabor; no dia seguinte, degustação.", "likes": [], "nome": "Picolé caseiro de fruta", "sensorial": "calmo", "status": "ideia", "id": "p49"}, {"categoria": "casa", "cidade": "Em casa", "custo": "barato", "dica": "Massa para enrolar com as mãos é ótima experiência sensorial. Em dezembro, cortadores de estrela e árvore.", "likes": [], "nome": "Pão de queijo ou biscoito de Natal juntos", "sensorial": "calmo", "status": "ideia", "id": "p50"}, {"categoria": "evento", "cidade": "Em casa", "custo": "gratis", "dica": "Faça logo na primeira semana: cada menino escolhe e pendura os seus enfeites.", "likes": [], "nome": "Montar a árvore de Natal juntos", "sensorial": "calmo", "status": "ideia", "id": "p51"}, {"categoria": "evento", "cidade": "Em casa", "custo": "barato", "dica": "Pulseiras que brilham e uma contagem regressiva às 21h, antes dos fogos. Abafador pronto para a meia-noite.", "likes": [], "nome": "Réveillon de pulseiras neon", "sensorial": "calmo", "status": "ideia", "id": "p52"}, {"categoria": "agua", "cidade": "Quintal ou garagem", "custo": "barato", "dica": "Lavar o carro (ou os brinquedos) com balde, esponja e muita espuma em dia de calor.", "likes": [], "nome": "Lava-rápido de casa com espuma", "sensorial": "moderado", "status": "ideia", "id": "p53"}, {"categoria": "evento", "cidade": "Passeio qualquer", "custo": "gratis", "dica": "Ele tira as fotos do passeio com um celular antigo. As melhores vão para o mural de Fotos do app.", "likes": [], "nome": "Gustavo fotógrafo por um dia", "sensorial": "calmo", "status": "ideia", "id": "p54"}, {"categoria": "casa", "cidade": "Em casa", "custo": "gratis", "dica": "Cada um escolhe três músicas. Volume baixo se o Enzo preferir; luz colorida com lanterna e papel celofane.", "likes": [], "nome": "Festa de dança com as músicas favoritas", "sensorial": "moderado", "status": "ideia", "id": "p55"}, {"categoria": "casa", "cidade": "Em casa", "custo": "gratis", "dica": "Jogo da memória, dominó, Uno. Partidas curtas e regras simples; o prêmio pode ser escolher o filme do dia seguinte.", "likes": [], "nome": "Noite de jogos de tabuleiro", "sensorial": "calmo", "status": "ideia", "id": "p56"}, {"categoria": "casa", "cidade": "Quintal ou janela", "custo": "gratis", "dica": "Um app de céu no celular mostra planetas e constelações. Com binóculo dá para ver as crateras da Lua.", "likes": [], "nome": "Olhar a Lua e as estrelas", "sensorial": "calmo", "status": "ideia", "id": "p57"}, {"categoria": "casa", "cidade": "Em casa", "custo": "gratis", "dica": "Uma vez por semana, o Gustavo grava um vídeo curto contando o que fez. Mantém o vínculo e ajuda na saudade.", "likes": [], "nome": "Vídeo-carta para a mãe", "sensorial": "calmo", "status": "ideia", "id": "p58"}, {"categoria": "casa", "cidade": "Em casa", "custo": "barato", "dica": "Imprimir algumas fotos do mural e colar num caderno com desenhos dele. Bom fechamento das férias na última semana.", "likes": [], "nome": "Álbum das férias para levar de volta", "sensorial": "calmo", "status": "ideia", "id": "p59"}, {"categoria": "casa", "cidade": "Em casa", "custo": "gratis", "dica": "Toalha no chão da sala, lanche de piquenique e som de chuva lá fora. Transforma dia perdido em programa.", "likes": [], "nome": "Piquenique de guarda-chuva (dia de chuva)", "sensorial": "calmo", "status": "ideia", "id": "p60"}], "checklist": [], "contatos": [], "mural": [], "gastos": [], "fotos": [], "desejos": [], "perfil": {}};
+const LS_KEY="feriasGustavo.dados", LS_EU="feriasGustavo.eu";
+const PHOTOS = {};
+let db = null, user = null, me = null, canWrite = true, live = false;
+const names = {};
+let tab = "inicio";
+let pFilter = "todos";
+
+// ---------- store helpers ----------
+const uid = () => Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);
+async function save(col, id, data){
+  if(!canWrite){ toast("Você só pode ver — peça acesso de edição."); return; }
+  if(col==="perfil"){ S.perfil = {...data}; persist(); render(); return; }
+  if(!db){ localPut(col,id,data); persist(); render(); return; }
+  await guard(db.collection(col).doc(id).set(data));
+}
+async function remove(col, id){
+  if(!canWrite) return;
+  if(!db){ localDel(col,id); persist(); render(); return; }
+  await guard(db.collection(col).doc(id).delete());
+}
+async function guard(p){
+  try{ await p; }catch(e){
+    if(e && e.code==="invalid_argument"){ canWrite=false; renderBanner(); toast("Sem permissão para salvar."); }
+    else if(e && e.code==="quota_exceeded"){ toast("Espaço cheio: apague alguns itens antigos."); }
+    else toast("Não salvou agora. Tente de novo em instantes.");
+  }
+}
+function snapshotData(){ const o={}; COLS.forEach(c=>{ o[c]= c==="dias"?Object.values(S.dias):S[c]; }); o.perfil=S.perfil; return o; }
+function loadData(o){ COLS.forEach(c=>{ const a=Array.isArray(o[c])?o[c]:[]; if(c==="dias"){ const m={}; a.forEach(d=>{ if(d&&d.id) m[d.id]=d; }); S.dias=m; } else S[c]=a.filter(x=>x&&x.id); }); S.perfil=o.perfil&&typeof o.perfil==="object"?o.perfil:{}; }
+function persist(){ try{ localStorage.setItem(LS_KEY, JSON.stringify({v:1, salvoEm:new Date().toISOString(), dados:snapshotData()})); }catch(e){ toast("Não consegui salvar neste aparelho. Faça um backup agora."); } }
+// ---- Fotos guardadas no próprio aparelho (IndexedDB) ----
+const IDB={ db:null,
+  open(){ return new Promise((ok,no)=>{ try{ const r=indexedDB.open("feriasGustavoFotos",1); r.onupgradeneeded=()=>r.result.createObjectStore("fotos"); r.onsuccess=()=>{ IDB.db=r.result; ok(); }; r.onerror=()=>no(r.error); }catch(e){ no(e); } }); },
+  tx(mode){ return IDB.db.transaction("fotos",mode).objectStore("fotos"); },
+  put(k,v){ return new Promise((ok,no)=>{ const r=IDB.tx("readwrite").put(v,k); r.onsuccess=()=>ok(); r.onerror=()=>no(r.error); }); },
+  del(k){ return new Promise(ok=>{ const r=IDB.tx("readwrite").delete(k); r.onsuccess=r.onerror=()=>ok(); }); },
+  all(){ return new Promise((ok,no)=>{ const out={}; const r=IDB.tx("readonly").openCursor(); r.onsuccess=()=>{ const c=r.result; if(c){ out[c.key]=c.value; c.continue(); } else ok(out); }; r.onerror=()=>no(r.error); }); }
+};
+const blobToData=b=>new Promise((ok,no)=>{ const fr=new FileReader(); fr.onload=()=>ok(fr.result); fr.onerror=()=>no(fr.error); fr.readAsDataURL(b); });
+const localAssets={
+  async upload(blob){ const id="foto-"+uid(); const url=await blobToData(blob); await IDB.put(id,url); PHOTOS[id]=url; return {id}; },
+  async delete(id){ await IDB.del(id); delete PHOTOS[id]; }
+};
+function localPut(col,id,data){
+  if(col==="dias"){ S.dias[id]={...data,id}; return; }
+  const arr=S[col]; const i=arr.findIndex(x=>x.id===id);
+  if(i>=0) arr[i]={...data,id}; else arr.push({...data,id});
+}
+function localDel(col,id){ if(col==="dias"){ delete S.dias[id]; return; } S[col]=S[col].filter(x=>x.id!==id); }
+
+function toast(msg){
+  const t=document.createElement("div"); t.className="toast"; t.textContent=msg; document.body.appendChild(t);
+  setTimeout(()=>t.remove(),2400);
+}
+function confetti(el){
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const r=el.getBoundingClientRect(); const bits=["★","●","▲","✦","♥"]; const cols=["var(--sun)","var(--coral)","var(--leaf)","var(--sky)","var(--grape)"];
+  for(let i=0;i<10;i++){ const s=document.createElement("span"); s.className="pop"; s.textContent=bits[i%5];
+    s.style.color=cols[i%5]; s.style.left=(r.left+r.width/2)+"px"; s.style.top=(r.top+r.height/2)+"px";
+    s.style.setProperty("--dx",(Math.random()*120-60)+"px"); s.style.setProperty("--dy",(Math.random()*-90-20)+"px");
+    document.body.appendChild(s); setTimeout(()=>s.remove(),950); }
+}
+
+// ---------- modal / formulários ----------
+function openForm({title, fields, data={}, onSave, onDelete, onInit}){
+  const root=document.getElementById("modal-root");
+  const f = fields.map(fl=>{
+    const v = data[fl.k] ?? fl.def ?? "";
+    const id = "f_"+fl.k;
+    let input;
+    if(fl.type==="select") input=`<select id="${id}" name="${fl.k}">${fl.opts.map(o=>{const [val,lab]=Array.isArray(o)?o:[o,o];return `<option value="${esc(val)}" ${String(v)===String(val)?"selected":""}>${esc(lab)}</option>`}).join("")}</select>`;
+    else if(fl.type==="textarea") input=`<textarea id="${id}" name="${fl.k}" placeholder="${esc(fl.ph||"")}">${esc(v)}</textarea>`;
+    else input=`<input id="${id}" name="${fl.k}" type="${fl.type||"text"}" ${fl.type==="number"?'step="0.01" inputmode="decimal"':''} value="${esc(v)}" placeholder="${esc(fl.ph||"")}">`;
+    return {html:`<label for="${id}">${esc(fl.label)}${input}</label>`, half:fl.half};
+  });
+  let body=""; for(let i=0;i<f.length;i++){ if(f[i].half && f[i+1] && f[i+1].half){ body+=`<div class="row2">${f[i].html}${f[i+1].html}</div>`; i++; } else body+=f[i].html; }
+  root.innerHTML=`<div class="scrim" id="scrim"><form class="modal form" id="mform" role="dialog" aria-modal="true" aria-label="${esc(title)}">
+    <h2>${esc(title)}</h2>${body}
+    <div class="mact">${onDelete?'<button type="button" class="btn ghost sm" id="mdel">Apagar</button>':''}
+      <div class="r"><button type="button" class="btn ghost" id="mcancel">Cancelar</button><button class="btn pri" type="submit">Salvar</button></div></div>
+  </form></div>`;
+  let armed=false;
+  const close=()=>{root.innerHTML="";document.removeEventListener("keydown",onKey)};
+  const onKey=e=>{ if(e.key==="Escape") close(); };
+  document.addEventListener("keydown",onKey);
+  root.querySelector("#scrim").addEventListener("click",e=>{ if(e.target.id==="scrim") close(); });
+  root.querySelector("#mcancel").onclick=close;
+  if(onDelete) root.querySelector("#mdel").onclick=e=>{ if(!armed){armed=true;e.target.textContent="Toque de novo para apagar";return;} onDelete(); close(); };
+  root.querySelector("#mform").addEventListener("submit",e=>{ e.preventDefault();
+    const out={...data}; delete out.id;
+    fields.forEach(fl=>{ let v=root.querySelector("#f_"+fl.k).value; if(fl.type==="number") v=v===""?0:Number(String(v).replace(",",".")); out[fl.k]=v; });
+    onSave(out); close(); });
+  if(onInit) onInit(root);
+  setTimeout(()=>{ const first=root.querySelector("input,select,textarea"); first && first.focus(); },30);
+}
+
+// ---------- definições ----------
+const RES_TIPOS = [["voo","Voo"],["carro","Carro alugado"],["hotel","Hospedagem / Airbnb"],["outro","Outro"]];
+const RES_STATUS = [["pesquisar","Pesquisando"],["reservado","Reservado"],["pago","Pago ✓"]];
+const RES_FIELDS = [
+  {k:"tipo",label:"Tipo",type:"select",opts:RES_TIPOS,half:true},
+  {k:"status",label:"Situação",type:"select",opts:RES_STATUS,half:true},
+  {k:"titulo",label:"Título",ph:"Ex.: Voo de ida GRU → Chapecó"},
+  {k:"de",label:"Local de saída",ph:"Ex.: Guarulhos (GRU)"},
+  {k:"data",label:"Data de saída",type:"date",half:true},{k:"hora",label:"Hora de saída",type:"time",half:true},
+  {k:"para",label:"Local de chegada",ph:"Ex.: Chapecó (XAP)"},
+  {k:"data2",label:"Data de chegada",type:"date",half:true},{k:"hora2",label:"Hora de chegada",type:"time",half:true},
+  {k:"quem",label:"Quem vai",ph:"Ex.: Gerson, Bruna, Gustavo"},
+  {k:"cia",label:"Companhia / locadora / hotel",half:true},{k:"codigo",label:"Localizador / nº da reserva",half:true},
+  {k:"valor",label:"Valor (R$)",type:"number",half:true},{k:"trecho",label:"Viagem",type:"select",opts:[["dez","Busca (dezembro)"],["fev","Entrega (fevereiro)"]],half:true},
+  {k:"notas",label:"Anotações",type:"textarea",ph:"Bagagem, cadeirinha, política de cancelamento, link da reserva…"}
+];
+// Rótulos de cada tipo de reserva: [início, fim]
+const RES_LBL = {
+  voo:{a:"Saída",b:"Chegada",la:"Aeroporto de saída",lb:"Aeroporto de chegada",pa:"Ex.: Guarulhos (GRU)",pb:"Ex.: Chapecó (XAP)",ia:"🛫",ib:"🛬"},
+  carro:{a:"Retirada",b:"Devolução",la:"Local de retirada",lb:"Local de devolução",pa:"Ex.: Aeroporto de Chapecó, balcão da Localiza",pb:"Ex.: Aeroporto de Chapecó",ia:"🔑",ib:"🏁"},
+  hotel:{a:"Entrada",b:"Saída",la:"Local / endereço da casa",lb:"",pa:"Ex.: Rua…, bairro, Chapecó",pb:"",ia:"🏠",ib:"👋",noB:true},
+  outro:{a:"Início",b:"Fim",la:"Local de início",lb:"Local de fim",pa:"",pb:"",ia:"▶",ib:"■"}
+};
+function resInit(root){ resLabels(root); const t=root.querySelector("#f_tipo"); if(t) t.addEventListener("change",()=>resLabels(root)); }
+function resLabels(root){
+  const t=(root.querySelector("#f_tipo")||{}).value||"outro"; const L=RES_LBL[t]||RES_LBL.outro;
+  const set=(k,txt,ph)=>{ const inp=root.querySelector("#f_"+k); if(!inp) return; const lab=inp.closest("label"); lab.firstChild.nodeValue=txt; if(ph!=null) inp.placeholder=ph; };
+  set("codigo",{voo:"Localizador (código do voo)",carro:"Nº da reserva do carro",hotel:"Código / voucher da casa"}[t]||"Código da reserva",{voo:"Ex.: UABBUG",carro:"Ex.: 1234567890",hotel:"Ex.: HMABC12345"}[t]||"");
+  set("cia",{voo:"Companhia aérea",carro:"Locadora",hotel:"Plataforma / anfitrião"}[t]||"Empresa");
+  set("de",L.la,L.pa); set("data","Data de "+L.a.toLowerCase()); set("hora","Hora de "+L.a.toLowerCase());
+  set("para",L.lb||"Local",L.pb); set("data2","Data de "+L.b.toLowerCase()); set("hora2","Hora de "+L.b.toLowerCase());
+  const pl=root.querySelector("#f_para"); if(pl) pl.closest("label").hidden=!!L.noB;
+  if(t==="hotel"){ set("data","Data de entrada (check-in)"); set("data2","Data de saída (check-out)"); }
+}
+const QUEM = [["","—"],["Gerson","Com o Gerson"],["Bruna","Com a Bruna"],["Ambos","Os dois"],["Família","Programa em família"]];
+const P_FIELDS = [
+  {k:"nome",label:"Nome do passeio"},
+  {k:"link",label:"Link (Instagram, TikTok, site…)",ph:"Cole aqui o link do post ou do reels"},
+  {k:"cidade",label:"Onde",ph:"Bairro / cidade",half:true},
+  {k:"custo",label:"Custo",type:"select",opts:[["gratis","Grátis"],["barato","Baratinho (até ~R$ 30)"],["pago","Pago"]],half:true},
+  {k:"sensorial",label:"Agito / barulho",type:"select",opts:[["calmo","Calmo"],["moderado","Moderado"],["agitado","Agitado"]],half:true},
+  {k:"status",label:"Situação",type:"select",opts:[["ideia","Ideia"],["quero","Quero muito!"],["agendado","Agendado"],["feito","Já fizemos ✓"]],half:true},
+  {k:"categoria",label:"Tipo",type:"select",opts:[["parque","Parque / ar livre"],["museu","Museu / ciência"],["cinema","Cinema / cultura"],["casa","Em casa"],["agua","Água / praia"],["evento","Evento de férias"]]},
+  {k:"dica",label:"Dicas",type:"textarea",ph:"Dia grátis, horário mais vazio, como chegar…"}
+];
+const CL_GROUPS = [["documentos","Documentos"],["saude","Saúde e rotina"],["combinados","Combinados com a mãe"],["aeroporto","Aeroporto e estrada"],["mala","Mala do Gustavo"],["casa","Preparar a casa"]];
+const CL_FIELDS = [{k:"texto",label:"Item"},{k:"grupo",label:"Grupo",type:"select",opts:CL_GROUPS,half:true},{k:"prazo",label:"Até quando",type:"date",half:true},{k:"detalhe",label:"Detalhe",type:"textarea"}];
+const PERFIL_FIELDS = [
+  {k:"nascimento",label:"Data de nascimento",type:"date",half:true},{k:"altura",label:"Altura (para a cadeirinha)",ph:"Ex.: 1,38 m",half:true},
+  {k:"documento",label:"Documento que vai levar",ph:"Certidão de nascimento original / RG"},
+  {k:"sus",label:"Cartão SUS / plano de saúde",ph:"Nº e operadora"},
+  {k:"medicamentos",label:"Medicamentos e horários",type:"textarea"},
+  {k:"alergias",label:"Alergias e restrições",type:"textarea"},
+  {k:"comidas",label:"Comidas que ele gosta",type:"textarea"},
+  {k:"naogosta",label:"Comidas / texturas que recusa",type:"textarea"},
+  {k:"acalma",label:"O que acalma",type:"textarea",ph:"Objeto preferido, música, desenho, pressão profunda…"},
+  {k:"gatilhos",label:"O que incomoda / gatilhos",type:"textarea",ph:"Barulho, fila, mudanças de plano, roupa com etiqueta…"},
+  {k:"interesses",label:"Hiperfocos e interesses",type:"textarea"},
+  {k:"rotina",label:"Rotina de sono e telas",type:"textarea"},
+  {k:"terapias",label:"Terapias e profissionais",type:"textarea"},
+  {k:"voltaaulas",label:"Volta às aulas em Três Passos",type:"date",half:true},{k:"roupa",label:"Tamanho de roupa / calçado",half:true}
+];
+const PERFIL_LABELS = Object.fromEntries(PERFIL_FIELDS.map(f=>[f.k,f.label]));
+const CT_FIELDS = [{k:"nome",label:"Nome"},{k:"papel",label:"Quem é",ph:"Mãe do Gustavo, pediatra, locadora…",half:true},{k:"telefone",label:"Telefone",half:true},{k:"obs",label:"Observação",type:"textarea"}];
+const G_CATS=["Alimentação na estrada","Alimentação no aeroporto","Alimentação em Chapecó","Transporte até o aeroporto","Bagagem","Estacionamento","Passeio","Comida","Transporte","Roupas","Saúde","Presentes","Outro"];
+const G_TRECHOS=[["dez","Viagem de busca · 12–13 dez"],["fev","Viagem de entrega · 6–7 fev"],["ferias","Durante as férias"]];
+const G_FIELDS = [{k:"descricao",label:"O que foi"},{k:"trecho",label:"Quando",type:"select",opts:G_TRECHOS,half:true},{k:"categoria",label:"Categoria",type:"select",opts:G_CATS,half:true},{k:"previsto",label:"Valor previsto (R$)",type:"number",half:true},{k:"valor",label:"Valor real pago (R$)",type:"number",half:true},{k:"data",label:"Data",type:"date",half:true},{k:"quem",label:"Quem pagou",type:"select",opts:["Gerson","Bruna","Dividido"],half:true},{k:"obs",label:"Observação",type:"textarea",ph:"Ex.: litros abastecidos, posto, recibo…"}];
+
+const COST = {gratis:["Grátis","c-leaf"],barato:["Baratinho","c-sun"],pago:["Pago","c-coral"]};
+const SENS = {calmo:["Calmo","c-sky"],moderado:["Moderado","c-grape"],agitado:["Agitado","c-coral"]};
+const PST = {ideia:["Ideia","c-muted"],quero:["Quero muito!","c-coral"],agendado:["Agendado","c-sky"],feito:["Feito ✓","c-leaf"]};
+const RST = {pesquisar:["Pesquisando","c-sun"],reservado:["Reservado","c-sky"],pago:["Pago ✓","c-leaf"]};
+
+const K='stroke="var(--ink)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"';
+const sv=(b,c="")=>`<svg class="ic ${c}" viewBox="0 0 48 48" aria-hidden="true"><g ${K}>${b}</g></svg>`;
+const IC = {
+  plane: sv(`<path class="cloud" d="M7 38c2-3 6-3 8 0 2-2 5-2 6 0" fill="#fff"/><path d="M8 20L5 9h5l8 11z" fill="var(--coral)"/><path d="M6 25c0-3 3-5 7-5h21c4 0 8 2 10 5-2 3-6 5-10 5H13c-4 0-7-2-7-5z" fill="#fff"/><path d="M38 21.5c2 .7 4 2 5.5 3.5H38z" fill="var(--sky)"/><path d="M19 26l8 11h5l-3-11z" fill="var(--sky)"/><circle cx="22" cy="24.5" r="1.6" fill="var(--sky)" stroke="none"/><circle cx="27" cy="24.5" r="1.6" fill="var(--sky)" stroke="none"/><circle cx="32" cy="24.5" r="1.6" fill="var(--sky)" stroke="none"/><path d="M14 28h6" stroke="var(--coral)"/>`),
+  car: sv(`<path d="M5 31v-6c0-2 1.5-3.2 3-3.6l5-1.4 4-6c1-1.5 2.5-2 4-2h9c1.8 0 3.3.8 4.4 2.3l4.2 5.7 3.2 1c1.5.5 2.2 1.8 2.2 3.4V31c0 1-1 2-2 2H7c-1 0-2-1-2-2z" fill="var(--coral)"/><path d="M16.5 20l3.5-5.5h5.5V20z" fill="var(--sky-soft)"/><path d="M28.5 20v-5.5h2.7c.8 0 1.5.4 2 1l3.3 4.5z" fill="var(--sky-soft)"/><circle cx="14" cy="33" r="5" fill="var(--ink)"/><circle cx="14" cy="33" r="1.8" fill="#fff" stroke="none"/><circle cx="35" cy="33" r="5" fill="var(--ink)"/><circle cx="35" cy="33" r="1.8" fill="#fff" stroke="none"/><circle cx="41.5" cy="25.5" r="1.8" fill="var(--sun)"/><path class="speed" d="M8 40h6M30 40h12" stroke-width="1.6"/>`),
+  bed: sv(`<path class="moon" d="M36 5a7 7 0 1 0 7 9 5.5 5.5 0 1 1-7-9z" fill="var(--sun)"/><path class="twk" d="M27 8l1 2 2 .5-2 .5-1 2-1-2-2-.5 2-.5z" fill="var(--sun)" stroke-width="1.2"/><rect x="5" y="15" width="6" height="25" rx="2.5" fill="var(--grape)"/><rect x="11" y="27" width="32" height="8" rx="3" fill="#fff"/><path d="M20 27c0-3 2-5 5-5h13c3 0 5 2 5 5v8H20z" fill="var(--coral)"/><path d="M26 25.5h12" stroke="#fff" stroke-dasharray="1 3"/><ellipse cx="15.5" cy="24.5" rx="4.5" ry="2.8" fill="#fff"/><path d="M11 35v5M43 35v5"/>`),
+  star: sv(`<path d="M24 6l5.5 11.5 12.5 1.5-9.2 8.6 2.4 12.4L24 34l-11.2 6 2.4-12.4L6 19l12.5-1.5z" fill="var(--sun)"/>`),
+  pencil: sv(`<g transform="rotate(45 24 24)"><rect x="19" y="3" width="10" height="30" rx="2" fill="var(--sun)"/><path d="M19 9h10" /><rect x="19" y="3" width="10" height="6" rx="2" fill="#ff9ab0"/><path d="M19 33h10l-5 10z" fill="#f6d7ad"/><path d="M22.6 40.2h2.8L24 43z" fill="var(--ink)"/></g>`),
+  house: sv(`<circle class="puff p1" cx="33.5" cy="6" r="2.4" fill="#fff"/><circle class="puff p2" cx="33.5" cy="6" r="1.8" fill="#fff"/><rect x="31" y="9" width="5" height="10" fill="var(--coral)"/><path d="M10 22v18c0 1.1.9 2 2 2h24c1.1 0 2-.9 2-2V22" fill="var(--sun)"/><path d="M4 24L24 7l20 17-3 3L24 13 7 27z" fill="var(--coral)"/><rect x="20" y="30" width="8" height="12" rx="4" fill="var(--sky)"/><rect x="13" y="27" width="5" height="5" rx="1" fill="#fff"/><rect x="31" y="27" width="5" height="5" rx="1" fill="#fff"/>`),
+  calendar: sv(`<rect x="7" y="10" width="34" height="32" rx="5" fill="#fff"/><path d="M7 15a5 5 0 0 1 5-5h24a5 5 0 0 1 5 5v5H7z" fill="var(--coral)"/><path d="M16 6v8M32 6v8"/><g class="spin csun"><circle cx="24" cy="31" r="5" fill="var(--sun)"/><path d="M24 22.5v2M24 37.5v2M15.5 31h2M30.5 31h2M18 25l1.4 1.4M28.6 35.6L30 37M30 25l-1.4 1.4M19.4 35.6L18 37" stroke-width="1.8"/></g>`),
+  pin: sv(`<ellipse class="shadow" cx="24" cy="44" rx="9" ry="2.2" fill="var(--ink)" stroke="none" opacity=".18"/><path d="M24 43s-13-12-13-23a13 13 0 0 1 26 0c0 11-13 23-13 23z" fill="var(--coral)"/><circle cx="24" cy="20" r="5.5" fill="var(--sun)"/><path d="M17 12a9 9 0 0 1 5-3" stroke="#fff" stroke-width="2"/>`),
+  care: sv(`<path d="M24 42S6 31 6 18a9 9 0 0 1 18-3 9 9 0 0 1 18 3c0 13-18 24-18 24z" fill="var(--coral)"/><path d="M21.5 16h5v5h5v5h-5v5h-5v-5h-5v-5h5z" fill="#fff"/>`),
+  wish: sv(`<path class="trail" d="M4 40c6-2 10-6 14-12" stroke="var(--grape)" stroke-width="3" fill="none"/><path class="trail t2" d="M8 44c5-3 8-6 11-10" stroke="var(--coral)" stroke-width="3" fill="none"/><g class="wstar"><path d="M30 4l4.2 8.6 9.4 1.3-6.8 6.6 1.6 9.4L30 25.4l-8.4 4.5 1.6-9.4-6.8-6.6 9.4-1.3z" fill="var(--sun)"/><circle cx="27.5" cy="16" r="1.3" fill="var(--ink)" stroke="none"/><circle cx="32.5" cy="16" r="1.3" fill="var(--ink)" stroke="none"/><path d="M27.5 19.5c1.5 1.5 3.5 1.5 5 0" fill="none" stroke-width="1.6"/></g>`),
+  icecream: sv(`<path d="M16 22l8 22 8-22z" fill="#e6b47a"/><path d="M19 28l10 0M18 24l12 8M30 24l-12 8" stroke-width="1.4"/><circle cx="24" cy="14" r="9" fill="#ff9ab0"/><circle cx="17" cy="20" r="5.5" fill="#fff6d6"/><circle cx="31" cy="20" r="5.5" fill="var(--leaf)"/><circle class="cherry" cx="24" cy="5" r="2.5" fill="var(--coral)"/>`),
+  gift: sv(`<rect x="7" y="20" width="34" height="22" rx="3" fill="var(--coral)"/><rect x="5" y="14" width="38" height="8" rx="2" fill="var(--coral)"/><path d="M24 14v28" stroke="var(--sun)" stroke-width="4"/><path class="bow" d="M24 14c-3-6-10-8-11-4s6 4 11 4c5 0 12 0 11-4s-8-2-11 4z" fill="var(--sun)"/>`),
+  camera: sv(`<rect x="5" y="14" width="38" height="26" rx="6" fill="var(--grape)"/><path d="M16 14l3-6h10l3 6z" fill="var(--grape)"/><circle cx="24" cy="27" r="9" fill="#fff"/><circle cx="24" cy="27" r="5" fill="var(--sky)"/><circle class="lens" cx="22.3" cy="25.3" r="1.5" fill="#fff" stroke="none"/><rect x="34" y="18" width="5" height="3" rx="1" fill="var(--sun)"/><path d="M5 22h6M37 22h6"/><path class="flash" d="M41 2l1.6 3.4 3.4 1.6-3.4 1.6L41 12l-1.6-3.4L36 7l3.4-1.6z" fill="var(--sun)" stroke-width="1.4"/>`),
+  bubble: sv(`<path d="M8 13a6 6 0 0 1 6-6h20a6 6 0 0 1 6 6v12a6 6 0 0 1-6 6H21l-9 8v-8.5A6 6 0 0 1 8 25z" fill="var(--sky)"/><circle class="dot3 d1" cx="16.5" cy="19" r="2.4" fill="#fff" stroke="none"/><circle class="dot3 d2" cx="24" cy="19" r="2.4" fill="#fff" stroke="none"/><circle class="dot3 d3" cx="31.5" cy="19" r="2.4" fill="#fff" stroke="none"/><path d="M40 33l3 3M43 30h3" stroke="var(--sun)" stroke-width="2.4"/>`),
+  clipboard: sv(`<rect x="10" y="9" width="28" height="34" rx="4" fill="#fff"/><rect x="17" y="5" width="14" height="8" rx="3" fill="var(--grape)"/><path class="chk c1" pathLength="20" d="M15.5 22l3 3 5-6" stroke="var(--leaf)" stroke-width="3" fill="none"/><path class="chk c2" pathLength="20" d="M15.5 33l3 3 5-6" stroke="var(--leaf)" stroke-width="3" fill="none"/><path d="M28 23h5M28 34h5" fill="none"/>`),
+  ticket: sv(`<path d="M5 15h38v6a3.5 3.5 0 0 0 0 7v6H5v-6a3.5 3.5 0 0 0 0-7z" fill="var(--sky)" transform="rotate(-8 24 24)"/><path d="M17 15v19" stroke="#fff" stroke-dasharray="2 3" transform="rotate(-8 24 24)"/><path d="M30 19l1.8 3.6 4 .5-2.9 2.7.8 3.9-3.7-2-3.6 2 .7-3.9-2.9-2.7 4-.5z" fill="var(--sun)" stroke-width="1.6" transform="rotate(-8 24 24)"/>`),
+  hearts: sv(`<path d="M20 41S4 31 4 20a8 8 0 0 1 16-2.5A8 8 0 0 1 36 20c0 11-16 21-16 21z" fill="var(--coral)"/><path class="small" d="M36 22s-7-4.5-7-9a3.5 3.5 0 0 1 7-1 3.5 3.5 0 0 1 7 1c0 4.5-7 9-7 9z" fill="#ff9ab0"/><path d="M11 19a4 4 0 0 1 3-3" stroke="#fff" stroke-width="2"/>`),
+  piggy: sv(`<g class="coin"><circle cx="25" cy="8" r="5" fill="var(--sun)"/><path d="M23.5 8h3" /></g><path d="M10 22l-2-6 7 3" fill="#ff9ab0"/><ellipse cx="23" cy="28" rx="16" ry="12" fill="#ffb8c9"/><ellipse cx="39" cy="28" rx="4" ry="4.5" fill="#ff8fab"/><circle cx="38" cy="27" r=".9" fill="var(--ink)" stroke="none"/><circle cx="40.2" cy="29" r=".9" fill="var(--ink)" stroke="none"/><circle cx="31" cy="23" r="1.4" fill="var(--ink)" stroke="none"/><path d="M14 38v4h5v-3M28 39v3h5v-4"/><path d="M7 27c-3 0-3-3-1-3"/><path d="M20 17h7" stroke-width="2.6"/>`),
+  tree: sv(`<rect x="21" y="28" width="6" height="14" rx="2" fill="#c08552"/><circle cx="24" cy="18" r="11" fill="var(--leaf)"/><circle cx="15" cy="25" r="7" fill="var(--leaf)"/><circle cx="33" cy="25" r="7" fill="var(--leaf)"/><circle cx="20" cy="15" r="1.6" fill="var(--coral)" stroke="none"/><circle cx="29" cy="20" r="1.6" fill="var(--coral)" stroke="none"/><circle cx="17" cy="25" r="1.6" fill="var(--coral)" stroke="none"/><path d="M6 42h36"/>`),
+  museum: sv(`<path d="M5 18L24 7l19 11z" fill="var(--grape)"/><circle cx="24" cy="13.5" r="2" fill="var(--sun)" stroke="none"/><rect x="9" y="21" width="5" height="15" fill="#fff"/><rect x="21.5" y="21" width="5" height="15" fill="#fff"/><rect x="34" y="21" width="5" height="15" fill="#fff"/><path d="M6 18h36v3H6z" fill="var(--grape)"/><rect x="5" y="36" width="38" height="6" rx="1.5" fill="var(--grape)"/>`),
+  popcorn: sv(`<circle class="kern k1" cx="17" cy="15" r="5" fill="var(--sun)"/><circle class="kern k2" cx="24" cy="11" r="5.5" fill="var(--sun)"/><circle class="kern k3" cx="31" cy="15" r="5" fill="var(--sun)"/><circle cx="21" cy="18" r="4" fill="#fff6d6"/><circle cx="28" cy="18" r="4" fill="#fff6d6"/><path d="M12 20h24l-3.5 22h-17z" fill="#fff"/><path d="M19.5 20l1 22M28.5 20l-1 22" stroke="var(--coral)" stroke-width="4"/><path d="M12 20h24l-3.5 22h-17z" fill="none"/>`),
+  beach: sv(`<g class="bsun"><circle cx="33" cy="13" r="7" fill="var(--sun)"/><path d="M33 2v2M44 13h-2M40.8 5.2l-1.4 1.4M25.2 5.2l1.4 1.4M33 24v-2M22 13h2M25.2 20.8l1.4-1.4M40.8 20.8l-1.4-1.4" stroke-width="1.8"/></g><g class="wave"><path d="M4 30c4-4 8-4 12 0s8 4 12 0 8-4 12 0 4 2 4 2v12H4z" fill="var(--sky)"/><path d="M4 38c4-3 8-3 12 0s8 3 12 0 8-3 12 0" stroke="#fff" fill="none"/></g>`),
+  balloon: sv(`<path d="M30 31c-1 4 2 7 0 11" fill="none"/><ellipse cx="31" cy="20" rx="9" ry="11" fill="var(--coral)"/><path d="M29.5 31h3l-1.5 2z" fill="var(--coral)"/><path d="M18 30c-2 5 2 7-1 12" fill="none"/><ellipse cx="17" cy="18" rx="10" ry="12" fill="var(--grape)"/><path d="M15.5 30h3l-1.5 2z" fill="var(--grape)"/><path d="M12 12a6 6 0 0 1 4-4" stroke="#fff" stroke-width="2"/>`),
+  passport: sv(`<rect x="10" y="5" width="28" height="38" rx="4" fill="var(--leaf)"/><g class="globe"><circle cx="24" cy="21" r="7" fill="none" stroke="#fff"/><path d="M17 21h14M24 14c-3 4-3 10 0 14M24 14c3 4 3 10 0 14" stroke="#fff" stroke-width="1.6" fill="none"/></g><path d="M17 34h14" stroke="#fff"/>`),
+  suitcase: sv(`<path d="M18 13V9a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v4" fill="none"/><rect x="6" y="13" width="36" height="27" rx="5" fill="var(--coral)"/><path d="M16 13v27M32 13v27" stroke="var(--sun)" stroke-width="3.5"/><path d="M6 13h36v27H6z" fill="none" stroke-width="0"/><circle cx="12" cy="43" r="2" fill="var(--ink)"/><circle cx="36" cy="43" r="2" fill="var(--ink)"/><circle cx="24" cy="26" r="3.5" fill="#fff"/>`)
+};
+for(const k in IC) IC[k]=IC[k].replace('<svg class="ic ','<svg class="ic ic-'+k+' ');
+const ICON = { voo:IC.plane, carro:IC.car, hotel:IC.bed, outro:IC.star, edit:IC.pencil };
+const CAT_IC = { parque:[IC.tree,"var(--leaf-soft)"], museu:[IC.museum,"var(--grape-soft)"], cinema:[IC.popcorn,"var(--coral-soft)"], casa:[IC.house,"var(--sun-soft)"], agua:[IC.beach,"var(--sky-soft)"], evento:[IC.balloon,"var(--grape-soft)"] };
+const GRP_IC = { documentos:IC.passport, saude:IC.care, combinados:IC.bubble, aeroporto:IC.plane, mala:IC.suitcase, casa:IC.house };
+const BADGE_BG = {voo:"var(--sky-soft)",carro:"var(--sun-soft)",hotel:"var(--grape-soft)",outro:"var(--leaf-soft)"};
+
+// ---------- render ----------
+const view = document.getElementById("view");
+function render(){
+  document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-selected", String(b.dataset.tab===tab)));
+  ({inicio:rInicio,viagens:rViagens,agenda:rAgenda,passeios:rPasseios,cuidados:rCuidados,mural:rMural,fotos:rFotos,desejos:rDesejos,bilhetes:rBilhetes})[tab]();
+}
+function renderBanner(){
+  document.getElementById("banner").innerHTML="";
+  const w=document.getElementById("who");
+  w.innerHTML=`<span class="dot"></span> salvo neste aparelho · <label for="eu-sel" class="eu">Você é <select id="eu-sel">${["Gerson","Bruna"].map(n=>`<option ${me===n?"selected":""}>${n}</option>`).join("")}</select></label> <button class="btn sm" id="bk-btn" type="button">Backup</button>`;
+  w.querySelector("#eu-sel").onchange=e=>{ me=e.target.value; names[me]=me; try{ localStorage.setItem(LS_EU,me); }catch(_){} toast("Olá, "+me+"!"); render(); };
+  w.querySelector("#bk-btn").onclick=openBackup;
+}
+function openBackup(){
+  const root=document.getElementById("modal-root");
+  let salvo=""; try{ const x=JSON.parse(localStorage.getItem(LS_KEY)||"null"); if(x&&x.salvoEm) salvo=new Date(x.salvoEm).toLocaleString("pt-BR"); }catch(_){}
+  const n=COLS.reduce((a,c)=>a+(c==="dias"?Object.keys(S.dias).length:S[c].length),0);
+  root.innerHTML=`<div class="scrim" id="scrim"><div class="modal form" role="dialog" aria-modal="true" aria-label="Backup">
+    <h2>Backup e troca com a Bruna</h2>
+    <p class="small" style="margin:0">Tudo fica guardado <b>só neste aparelho e neste navegador</b>, sem internet. ${salvo?"Última alteração salva em "+esc(salvo)+".":""} São ${n} registros e ${Object.keys(PHOTOS).length} foto(s).</p>
+    <div class="note" style="margin:0"><b>Para passar para outro aparelho ou para a Bruna:</b> toque em <b>Salvar backup</b>, mande o arquivo (WhatsApp, e-mail, pen drive) e, no outro aparelho, abra o app e toque em <b>Carregar backup</b>.</div>
+    <button class="btn sun" id="bk-save" type="button">Salvar backup (arquivo .json)</button>
+    <label class="btn" for="bk-file" style="justify-content:center">Carregar backup<input id="bk-file" type="file" accept=".json,application/json" hidden></label>
+    <div id="bk-msg" class="small"></div>
+    <div class="mact"><div class="r"><button class="btn ghost" id="bk-close" type="button">Fechar</button></div></div>
+  </div></div>`;
+  const close=()=>{ root.innerHTML=""; };
+  root.querySelector("#bk-close").onclick=close;
+  root.querySelector("#scrim").addEventListener("click",e=>{ if(e.target.id==="scrim") close(); });
+  root.querySelector("#bk-save").onclick=()=>{
+    const pack={app:"ferias-gustavo",v:1,salvoEm:new Date().toISOString(),por:me||"",dados:snapshotData(),fotos:PHOTOS};
+    const blob=new Blob([JSON.stringify(pack)],{type:"application/json"});
+    const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="ferias-gustavo-backup-"+today()+".json";
+    document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },1500);
+    root.querySelector("#bk-msg").textContent="Backup salvo na pasta de Downloads.";
+  };
+  root.querySelector("#bk-file").onchange=async e=>{
+    const f=e.target.files&&e.target.files[0]; if(!f) return; const msg=root.querySelector("#bk-msg");
+    let pack; try{ pack=JSON.parse(await f.text()); }catch(_){ msg.textContent="Esse arquivo não é um backup do app."; return; }
+    if(!pack||pack.app!=="ferias-gustavo"||!pack.dados){ msg.textContent="Esse arquivo não é um backup do app."; return; }
+    msg.innerHTML=`Backup de ${esc(pack.por||"alguém")} em ${esc(new Date(pack.salvoEm).toLocaleString("pt-BR"))}. O que deseja?
+      <div class="chips" style="margin-top:8px"><button class="btn sm pri" id="bk-merge" type="button">Juntar com o que já tenho</button><button class="btn sm" id="bk-replace" type="button">Substituir tudo</button></div>`;
+    const apply=async replace=>{
+      if(replace){ loadData(pack.dados); }
+      else { const cur=snapshotData(); COLS.forEach(c=>{ const m={}; (cur[c]||[]).forEach(x=>m[x.id]=x); (pack.dados[c]||[]).forEach(x=>{ if(x&&x.id) m[x.id]=x; }); cur[c]=Object.values(m); }); cur.perfil={...cur.perfil,...(pack.dados.perfil||{})}; loadData(cur); }
+      if(pack.fotos&&IDB.db){ for(const [k,v] of Object.entries(pack.fotos)){ try{ await IDB.put(k,v); PHOTOS[k]=v; }catch(_){} } }
+      persist(); close(); render(); toast(replace?"Backup carregado!":"Dados juntados!");
+    };
+    msg.querySelector("#bk-merge").onclick=()=>apply(false);
+    msg.querySelector("#bk-replace").onclick=()=>apply(true);
+  };
+}
+
+function rInicio(){
+  const t=today(); const until=daysBetween(t,PICKUP); const total=daysBetween(START,END)+1;
+  let headline, big, sub;
+  if(until>0){ big=until; headline= until===1?"dia para buscar o Gustavo!":"dias para buscar o Gustavo!"; sub="Sábado, 12 de dezembro: GRU → Chapecó. Domingo, 13: Três Passos e volta pra casa com ele."; }
+  else if(t<=END){ const n=Math.max(1,daysBetween(START,t)+1); big=n; headline=`º dia de ${total} com o Gustavo`; sub="Aproveitem! Anotem cada dia na Agenda e os passeios feitos."; }
+  else { big="♥"; headline="Férias concluídas!"; sub="Que tal guardar as melhores lembranças no Mural?"; }
+  const cl=S.checklist, done=cl.filter(c=>c.feito).length, pct=cl.length?Math.round(done/cl.length*100):0;
+  const res=S.reservas, ok=res.filter(r=>r.status!=="pesquisar").length;
+  const custoRes=res.reduce((a,r)=>a+(Number(r.valor)||0),0), custoG=S.gastos.reduce((a,g)=>a+(Number(g.valor)||0),0);
+  const planned=Object.values(S.dias).filter(d=>d.plano && d.plano.trim()).length;
+  const fav=S.passeios.filter(p=>(p.likes||[]).length>=2).length;
+  const pend=cl.filter(c=>!c.feito).sort((a,b)=>(a.prazo||"9999").localeCompare(b.prazo||"9999")).slice(0,5);
+  const upcoming=[...res.map(r=>({d:r.data,h:r.hora,t:r.titulo})),...Object.values(S.dias).filter(d=>d.plano).map(d=>({d:d.id,t:d.plano}))]
+    .filter(x=>x.d && x.d>=t).sort((a,b)=>(a.d+(a.h||"")).localeCompare(b.d+(b.h||""))).slice(0,5);
+  view.innerHTML=`
+  <section class="card hero">
+    <div class="big"><span class="wiggle">${big}</span></div>
+    <h2>${headline}</h2><p>${sub}</p>
+    <div class="route" aria-hidden="true">${routeSVG()}</div>
+  </section>
+  <div class="stats" style="margin-top:20px">
+    <div class="card stat"><b>${pct}%</b>${IC.clipboard}<span>checklist pronto (${done}/${cl.length})</span><div class="bar"><i style="width:${pct}%"></i></div></div>
+    <div class="card stat"><b>${ok}/${res.length}</b>${IC.ticket}<span>reservas fechadas</span><div class="bar"><i style="width:${res.length?ok/res.length*100:0}%;background:var(--sky)"></i></div></div>
+    <div class="card stat"><b>${planned}/${total}</b>${IC.calendar}<span>dias com plano</span><div class="bar"><i style="width:${planned/total*100}%;background:var(--sun)"></i></div></div>
+    <div class="card stat"><b>${fav}</b>${IC.hearts}<span>passeios que os dois curtiram</span></div>
+    <div class="card stat"><b style="font-size:1.4rem">${money(custoRes+custoG)}</b>${IC.piggy}<span>reservas ${money(custoRes)} + gastos pagos ${money(custoG)}</span></div>
+  </div>
+  <div class="grid g2" style="margin-top:20px">
+    <section class="card"><h2 style="font-size:1.3rem;margin-bottom:8px">Próximas pendências</h2>
+      ${pend.length?`<ul class="next">${pend.map(c=>`<li><b>${c.prazo?esc(fmtShort(c.prazo)):"—"}</b><span>${esc(c.texto)}</span></li>`).join("")}</ul>`:`<div class="empty">Tudo em dia por aqui!</div>`}
+      <p style="margin:10px 0 0"><button class="btn sm" data-go="cuidados">Ver checklist completo</button></p></section>
+    <section class="card"><h2 style="font-size:1.3rem;margin-bottom:8px">Vem aí</h2>
+      ${upcoming.length?`<ul class="next">${upcoming.map(u=>`<li><b>${esc(fmtShort(u.d))}</b><span>${u.h?esc(u.h)+" · ":""}${esc(u.t)}</span></li>`).join("")}</ul>`:`<div class="empty">Ainda nada marcado. Comece pela aba Viagens.</div>`}
+      <p style="margin:10px 0 0"><button class="btn sm" data-go="agenda">Abrir agenda</button></p></section>
+  </div>`;
+}
+const fmtShort = s => { const d=pd(s); return d.getDate()+" "+MES[d.getMonth()]; };
+const KID_IMG="";
+function guPlane(){
+  // Avião grande (de lado, virado para a direita) com o Gu saindo pela janela. Medidas locais, centro em 0,0.
+  const W=74, H=W*398/300, cx=34, cy=4, r=21;
+  return `<g class="gp-bob">
+    <g class="gp-puffs"><circle class="pf pf1" cx="-104" cy="6" r="7" fill="#fff"/><circle class="pf pf2" cx="-118" cy="0" r="5" fill="#fff"/><circle class="pf pf3" cx="-128" cy="10" r="4" fill="#fff"/></g>
+    <g stroke="#1b2a4a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M-18 6 L-2 -26 Q0 -30 6 -30 H14 Q20 -30 18 -24 L10 6 Z" fill="#9cc3ff"/>
+      <path d="M-80 -10 L-98 -56 Q-100 -62 -92 -62 H-82 Q-76 -62 -72 -56 L-46 -10 Z" fill="var(--coral)"/>
+      <path d="M-88 -14 H52 C78 -14 98 -4 100 6 C98 16 78 24 52 24 H-80 C-94 24 -100 14 -96 4 C-95 -6 -92 -14 -88 -14 Z" fill="#fff"/>
+      <path d="M-84 15 H84" stroke="var(--coral)" stroke-width="5"/>
+      <path d="M74 -8 Q87 -6 93 2 H74 Z" fill="#5b9bff"/>
+      <circle cx="-62" cy="2" r="5" fill="#5b9bff"/><circle cx="-44" cy="2" r="5" fill="#5b9bff"/><circle cx="-26" cy="2" r="5" fill="#5b9bff"/><circle cx="-8" cy="2" r="5" fill="#5b9bff"/>
+      <path d="M-82 4 L-104 14 H-86 L-66 8 Z" fill="var(--coral)"/>
+      <circle cx="${cx}" cy="${cy}" r="${r}" fill="#1b2a4a" stroke="#fff" stroke-width="7"/>
+      <circle cx="${cx}" cy="${cy}" r="${r+3.5}" fill="none" stroke-width="2.5"/>
+    </g>
+    <clipPath id="gu-clip"><circle cx="${cx}" cy="${cy}" r="${r-1}"/><rect x="${cx-60}" y="-140" width="120" height="${140+cy}"/></clipPath>
+    <g clip-path="url(#gu-clip)"><g class="gp-kid">${(PHOTOS["kid-face"]||KID_IMG)?`<image href="${PHOTOS["kid-face"]||KID_IMG}" x="${cx-W/2+1}" y="${cy+10-H*0.9}" width="${W}" height="${H}" preserveAspectRatio="xMidYMid meet"/>`:`<circle cx="${cx}" cy="${cy-12}" r="15" fill="#ffd9b8" stroke="#1b2a4a" stroke-width="2.5"/><path d="M${cx-15} ${cy-16}q15-18 30 0q-4-12-15-12t-15 12z" fill="#5a3b26" stroke="#1b2a4a" stroke-width="2"/><circle cx="${cx-5}" cy="${cy-12}" r="2" fill="#1b2a4a"/><circle cx="${cx+5}" cy="${cy-12}" r="2" fill="#1b2a4a"/><path d="M${cx-6} ${cy-5}q6 6 12 0" fill="none" stroke="#1b2a4a" stroke-width="2" stroke-linecap="round"/>`}</g></g>
+    <g stroke="#1b2a4a" stroke-linejoin="round" stroke-linecap="round" fill="none">
+      <path d="M${cx-r} ${cy} A${r} ${r} 0 0 0 ${cx+r} ${cy}" stroke="#fff" stroke-width="7"/>
+      <path d="M${cx-r-3.5} ${cy} A${r+3.5} ${r+3.5} 0 0 0 ${cx+r+3.5} ${cy}" stroke-width="2.5"/>
+      <path d="M${cx-r+3.5} ${cy} A${r-3.5} ${r-3.5} 0 0 0 ${cx+r-3.5} ${cy}" stroke-width="2"/>
+      <path d="M-22 10 L-4 48 Q-2 52 4 52 H16 Q22 52 20 46 L12 10 Z" fill="#5b9bff" stroke-width="3"/>
+      <ellipse cx="-2" cy="30" rx="12" ry="6" fill="#fff" stroke-width="3"/>
+    </g>
+  </g>`;
+}
+function routeSVG(){
+  const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const small=innerWidth<640, k=small?0.875:0.575;
+  const fly="M40 90 C 160 10, 300 10, 330 60 S 500 110, 560 40";
+  return `<svg viewBox="${small?"0 -40 600 200":"0 -20 600 160"}" style="overflow:visible" role="img" aria-label="Avião levando o Gustavo de Três Passos para São Bernardo">
+  <path d="M40 90 C 160 10, 300 10, 330 60 S 500 110, 560 40" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"/>
+  <circle cx="40" cy="90" r="9" fill="var(--sun)" stroke="#1b2a4a" stroke-width="2.5"/>
+  <circle cx="330" cy="60" r="9" fill="#fff" stroke="#1b2a4a" stroke-width="2.5"/>
+  <circle cx="560" cy="40" r="9" fill="var(--coral)" stroke="#1b2a4a" stroke-width="2.5"/>
+  <text x="40" y="116" fill="#fff" font-family="Baloo 2, sans-serif" font-weight="700" font-size="15" text-anchor="middle">SBC / GRU</text>
+  <text x="330" y="92" fill="#fff" font-family="Baloo 2, sans-serif" font-weight="700" font-size="15" text-anchor="middle">Chapecó</text>
+  <text x="560" y="74" fill="#fff" font-family="Baloo 2, sans-serif" font-weight="700" font-size="15" text-anchor="middle">Três Passos</text>
+  ${still
+     ? `<g transform="translate(330 60) scale(${k})">${guPlane()}</g>`
+     : `<g><g transform="scale(${k})">${guPlane()}</g><animateMotion dur="11s" repeatCount="indefinite" rotate="auto" keyPoints="0;1;1" keyTimes="0;0.85;1" calcMode="linear" path="${fly}"/></g>`}
+  </svg>`;
+}
+
+const nm=v=>Number(String(v??"").replace(",","."))||0;
+const fmtN=(v,d=1)=>Number(v).toLocaleString("pt-BR",{maximumFractionDigits:d});
+const CAR_CATS=["Pedágio","Limpeza do carro","Taxas da locadora","Estacionamento","Lavagem","Multa","Outro"];
+const tripDay=k=>k==="dez"?"2026-12-13":"2027-02-06";
+function carData(k){
+  const car=S.reservas.find(r=>(r.trecho||"dez")===k&&r.tipo==="carro");
+  const gs=S.gastos.filter(g=>g.carro&&(g.trecho||"")===k);
+  const fills=gs.filter(g=>g.categoria==="Combustível").sort((a,b)=>(a.data||"").localeCompare(b.data||""));
+  const outros=gs.filter(g=>g.categoria!=="Combustível").sort((a,b)=>(a.data||"").localeCompare(b.data||""));
+  const litros=fills.reduce((a,g)=>a+nm(g.litros),0), fuelReal=fills.reduce((a,g)=>a+nm(g.valor),0);
+  const kmRod=car&&nm(car.kmDev)>nm(car.kmRet)?nm(car.kmDev)-nm(car.kmRet):0;
+  const kml=kmRod&&litros?kmRod/litros:0, precoMedio=litros?fuelReal/litros:0;
+  const fuelPrev=car?nm(car.fuelPrev):0;
+  const outPrev=outros.reduce((a,g)=>a+nm(g.previsto),0), outReal=outros.reduce((a,g)=>a+nm(g.valor),0);
+  const outEst=outros.reduce((a,g)=>a+(nm(g.valor)>0?nm(g.valor):nm(g.previsto)),0);
+  return {car,fills,outros,litros,fuelReal,kmRod,kml,precoMedio,fuelPrev,outPrev,outReal,diaria:car?nm(car.valor):0,
+    prev:fuelPrev+outPrev, real:fuelReal+outReal, est:(fuelReal>0?fuelReal:fuelPrev)+outEst};
+}
+function carBox(k){
+  const c=carData(k); const pct=c.fuelPrev?Math.min(100,c.fuelReal/c.fuelPrev*100):0; const over=c.fuelPrev&&c.fuelReal>c.fuelPrev;
+  const edit=id=>`<button class="iconbtn" data-edit-cg="${esc(id)}" aria-label="Editar">${ICON.edit}</button>`;
+  return `<div class="carbox">
+   <div class="cb-title">${IC.car}<b>Custos do carro</b></div>
+   <div class="cstats">
+     <div><b>${c.kmRod?fmtN(c.kmRod,0)+" km":"—"}</b><span>km rodados</span></div>
+     <div><b>${c.litros?fmtN(c.litros)+" L":"—"}</b><span>litros abastecidos</span></div>
+     <div class="hi"><b>${c.kml?fmtN(c.kml)+" km/l":"—"}</b><span>consumo real</span></div>
+     <div><b>${c.precoMedio?money(c.precoMedio):"—"}</b><span>preço médio do litro</span></div>
+   </div>
+   <div class="cfuel"><div class="cf-row"><span>Combustível</span><span>previsto <b>${c.fuelPrev?money(c.fuelPrev):"—"}</b> · gasto <b class="${over?"txt-over":c.fuelReal?"txt-ok":""}">${c.fuelReal?money(c.fuelReal):"—"}</b></span></div>
+     ${c.fuelPrev?`<div class="bar"><i style="width:${pct}%;background:${over?"var(--coral)":"var(--leaf)"}"></i></div>`:""}
+     ${c.car&&c.car.fuelPrev?`<small class="muted">Previsão: ${fmtN(nm(c.car.fuelKmTotal),0)} km a ${fmtN(nm(c.car.fuelKml))} km/l e ${money(c.car.fuelPreco)}/L</small>`:""}</div>
+   <div class="cb-acts"><button class="btn sm" data-car-odo="${k}">Odômetro</button><button class="btn sm sun" data-car-prev="${k}">Prever combustível</button><button class="btn sm pri" data-car-fill="${k}">+ Abastecimento</button><button class="btn sm" data-car-out="${k}">+ Pedágio, limpeza…</button></div>
+   <div class="tbl-wrap"><table class="ctbl">
+     <thead><tr><th>Abastecimentos</th><th class="num">Litros</th><th class="num">R$/L</th><th class="num">Total</th><th></th></tr></thead>
+     <tbody>${c.fills.length?c.fills.map(g=>`<tr><td>${esc(g.data?fmtShort(g.data):"—")} · ${esc(g.posto||"posto")}${g.obs?`<small class="muted" style="display:block">${esc(g.obs)}</small>`:""}</td><td class="num">${nm(g.litros)?fmtN(g.litros,2):"—"}</td><td class="num">${nm(g.precoLitro)?money(g.precoLitro):"—"}</td><td class="num">${money(g.valor)}</td><td>${edit(g.id)}</td></tr>`).join(""):`<tr><td colspan="5" class="muted">Nenhum abastecimento ainda.</td></tr>`}</tbody>
+     <thead><tr><th>Outros custos</th><th class="num">Previsto</th><th class="num" colspan="2">Real</th><th></th></tr></thead>
+     <tbody>${c.outros.length?c.outros.map(g=>{const o=nm(g.previsto)&&nm(g.valor)>nm(g.previsto);return `<tr><td>${esc(g.descricao)}<small class="muted" style="display:block">${esc(g.categoria)}${g.obs?" · "+esc(g.obs):""}</small></td><td class="num">${nm(g.previsto)?money(g.previsto):"—"}</td><td class="num ${o?"over":nm(g.valor)?"paid":""}" colspan="2">${nm(g.valor)?money(g.valor):"—"}</td><td>${edit(g.id)}</td></tr>`;}).join(""):`<tr><td colspan="5" class="muted">Nenhum outro custo.</td></tr>`}</tbody>
+     <tfoot>
+       <tr><td>Aluguel (reserva)</td><td class="num">—</td><td class="num" colspan="2">${c.diaria?money(c.diaria):"—"}</td><td></td></tr>
+       <tr><td>Combustível</td><td class="num">${money(c.fuelPrev)}</td><td class="num" colspan="2">${money(c.fuelReal)}</td><td></td></tr>
+       <tr><td>Outros custos</td><td class="num">${money(c.outPrev)}</td><td class="num" colspan="2">${money(c.outReal)}</td><td></td></tr>
+       <tr class="tot"><td>Total do carro</td><td class="num">${money(c.diaria+c.prev)}</td><td class="num" colspan="2">${money(c.diaria+c.real)}</td><td></td></tr>
+     </tfoot></table></div>
+  </div>`;
+}
+
+// ---------- Bilhetes: tela grande para mostrar no balcão ----------
+const BT={voo:{nome:"Voo",cod:"Localizador",cor:"var(--sky)",soft:"var(--sky-soft)",ic:()=>IC.plane},
+  carro:{nome:"Carro alugado",cod:"Nº da reserva",cor:"var(--sun)",soft:"var(--sun-soft)",ic:()=>IC.car},
+  hotel:{nome:"Casa / Airbnb",cod:"Código / voucher",cor:"var(--grape)",soft:"var(--grape-soft)",ic:()=>IC.bed},
+  outro:{nome:"Reserva",cod:"Código",cor:"var(--leaf)",soft:"var(--leaf-soft)",ic:()=>IC.star}};
+let btFiltro="todos";
+const iata=t=>{ const m=String(t||"").match(/\(([A-Z]{3})\)/); return m?m[1]:""; };
+const semIata=t=>String(t||"").replace(/\s*\([A-Z]{3}\)\s*/,"").trim();
+const dLong=s=>{ if(!s) return ""; const d=pd(s); return ["domingo","segunda","terça","quarta","quinta","sexta","sábado"][d.getDay()]+", "+d.getDate()+" de "+["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"][d.getMonth()]; };
+function btEnd(r,lado){ // lado "a"=início, "b"=fim
+  const L=RES_LBL[r.tipo]||RES_LBL.outro; const d=lado==="a"?r.data:r.data2, h=lado==="a"?r.hora:r.hora2;
+  const loc= lado==="a"?r.de:(L.noB?r.de:r.para);
+  return {rot:lado==="a"?L.a:L.b, ic:lado==="a"?L.ia:L.ib, d, h, loc, cod:r.tipo==="voo"?iata(loc):"", lugar:r.tipo==="voo"?semIata(loc):loc};
+}
+function ticketHTML(r,big){
+  const T=BT[r.tipo]||BT.outro, st=RST[r.status]||RST.pesquisar, a=btEnd(r,"a"), b=btEnd(r,"b");
+  const ponta=(e)=>`<div class="bt-end">
+      <span class="bt-rot">${e.ic} ${esc(e.rot)}</span>
+      ${e.cod?`<span class="bt-iata">${esc(e.cod)}</span>`:""}
+      ${r.tipo==="hotel"?"":`<span class="bt-lugar">${e.lugar?esc(e.lugar):'<i class="muted">local?</i>'}</span>`}
+      <span class="bt-hora">${e.h?esc(e.h):'<i class="muted">--:--</i>'}</span>
+      <span class="bt-data">${e.d?esc(dLong(e.d)):'<i class="muted">data a preencher</i>'}</span>
+    </div>`;
+  return `<article class="bt ${big?"bt-big":""}" style="--bt:${T.cor};--bts:${T.soft}">
+    <header class="bt-head"><span class="bt-ic">${T.ic()}</span><div style="min-width:0"><b class="bt-tipo">${esc(T.nome)}${r.cia?" · "+esc(r.cia):""}</b><span class="bt-tit">${esc(r.titulo||"")}</span></div><span class="chip ${st[1]}">${st[0]}</span></header>
+    <div class="bt-code"><span class="bt-rot">${esc(T.cod)}</span>
+      <span class="bt-cod">${r.codigo?esc(r.codigo):'<i class="muted">ainda sem código</i>'}</span>
+      ${r.codigo&&!big?`<button class="btn sm" data-bt-copy="${esc(r.id)}" type="button">Copiar</button>`:""}</div>
+    <div class="bt-perf" aria-hidden="true"></div>
+    <div class="bt-route">${ponta(a)}<div class="bt-mid" aria-hidden="true">${r.tipo==="voo"?"✈":r.tipo==="carro"?"🚗":r.tipo==="hotel"?"🌙":"→"}</div>${ponta(b)}</div>
+    ${r.tipo==="hotel"&&r.de?`<div class="bt-addr"><span class="bt-rot">📍 Endereço</span><b>${esc(r.de)}</b></div>`:""}
+    <footer class="bt-foot">${r.quem?`<span>👥 ${esc(r.quem)}</span>`:""}${r.valor?`<span>💰 ${money(r.valor)}</span>`:""}
+      ${big?"":`<button class="btn sm sun" data-bt-full="${esc(r.id)}" type="button">Tela cheia</button>`}</footer>
+    ${big&&r.notas?`<p class="bt-notas">${esc(r.notas)}</p>`:""}
+  </article>`;
+}
+function rBilhetes(){
+  const ord=r=>(r.data||"9999")+(r.hora||"99:99");
+  let list=S.reservas.slice().sort((a,b)=>ord(a).localeCompare(ord(b)));
+  if(btFiltro!=="todos") list=list.filter(r=>r.tipo===btFiltro);
+  const grupos=[["dez","Busca · 12 e 13 de dezembro"],["fev","Entrega · 6 e 7 de fevereiro"]];
+  const t=today(); const prox=list.find(r=>(r.data2||r.data||"")>=t);
+  view.innerHTML=`
+  <div class="sec-h" style="margin-top:0"><div><div class="ttl">${IC.ticket}<h2>Bilhetes</h2></div><p>Localizadores, códigos e horários em letra grande. No balcão, toque em <b>Tela cheia</b> para mostrar o código.</p></div></div>
+  <div class="filters">${[["todos","Todos"],["voo","✈ Voos"],["carro","🚗 Carro"],["hotel","🏠 Casa"]].map(([k,l])=>`<button class="fbtn" data-btf="${k}" aria-pressed="${btFiltro===k}">${l}</button>`).join("")}</div>
+  ${prox?`<div class="bt-next"><span>Próximo:</span> <b>${esc(prox.titulo||"")}</b> ${prox.data?`· ${esc(fmtD(prox.data))}${prox.hora?" às "+esc(prox.hora):""}`:""}</div>`:""}
+  ${grupos.map(([k,l])=>{ const g=list.filter(r=>(r.trecho||"dez")===k); return g.length?`<h3 class="bt-grp">${esc(l)}</h3><div class="bt-list">${g.map(r=>ticketHTML(r,false)).join("")}</div>`:""; }).join("") || `<div class="empty">Nenhuma reserva aqui. Cadastre na aba Viagens.</div>`}`;
+  view.querySelectorAll("[data-btf]").forEach(b=>b.onclick=()=>{ btFiltro=b.dataset.btf; render(); });
+  view.querySelectorAll("[data-bt-full]").forEach(b=>b.onclick=()=>btFull(b.dataset.btFull));
+  view.querySelectorAll("[data-bt-copy]").forEach(b=>b.onclick=async()=>{ const r=S.reservas.find(x=>x.id===b.dataset.btCopy); if(!r) return;
+    try{ await navigator.clipboard.writeText(r.codigo); toast("Código copiado: "+r.codigo); }
+    catch(_){ const el=b.parentElement.querySelector(".bt-cod"); const rg=document.createRange(); rg.selectNodeContents(el); const sel=getSelection(); sel.removeAllRanges(); sel.addRange(rg); toast("Código selecionado: copie com o dedo"); } });
+}
+async function btFull(id){
+  const r=S.reservas.find(x=>x.id===id); if(!r) return;
+  const root=document.getElementById("modal-root"); let lock=null;
+  try{ lock=await navigator.wakeLock.request("screen"); }catch(_){}
+  root.innerHTML=`<div class="bt-full" role="dialog" aria-modal="true" aria-label="Bilhete em tela cheia">${ticketHTML(r,true)}<button class="btn pri bt-close" type="button">Fechar</button></div>`;
+  const close=()=>{ root.innerHTML=""; document.removeEventListener("keydown",onKey); try{ lock&&lock.release(); }catch(_){} };
+  const onKey=e=>{ if(e.key==="Escape") close(); }; document.addEventListener("keydown",onKey);
+  root.querySelector(".bt-close").onclick=close;
+}
+
+function rViagens(){
+  const by = k => S.reservas.filter(r=>(r.trecho||"dez")===k).sort((a,b)=>((a.data||"")+(a.hora||"")+(a.ordem||0)).localeCompare((b.data||"")+(b.hora||"")+(b.ordem||0)));
+  const legs = arr => arr.length? arr.map(r=>{
+    const st=RST[r.status]||RST.pesquisar;
+    const fl=[["Empresa",r.cia],["Reserva",r.codigo],["Quem",r.quem],["Valor",r.valor?money(r.valor):""]].filter(x=>x[1]);
+    const L=RES_LBL[r.tipo]||RES_LBL.outro;
+    const when=(d,h)=>d||h?`<span class="tl-when">${d?esc(fmtD(d)):'<span class="muted">data?</span>'}</span> <span class="tl-when">${h?`<b>${esc(h)}</b>`:'<span class="muted">hora?</span>'}</span>`:'<span class="muted">preencher data e hora</span>';
+    const tl=`<div class="tl"><div class="tl-row"><span class="tl-ic">${L.ia}</span><span class="tl-lab">${L.a}</span><span class="tl-v">${when(r.data,r.hora)}${r.de?`<small>${esc(r.de)}</small>`:""}</span></div>
+      <div class="tl-row"><span class="tl-ic">${L.ib}</span><span class="tl-lab">${L.b}</span><span class="tl-v">${when(r.data2,r.hora2)}${!L.noB&&r.para?`<small>${esc(r.para)}</small>`:""}</span></div></div>`;
+    return `<div class="leg"><div class="badge" style="background:${BADGE_BG[r.tipo]||BADGE_BG.outro}">${ICON[r.tipo]||ICON.outro}</div>
+      <div style="min-width:0"><h3>${esc(r.titulo||"Sem título")}</h3><div class="meta"><span class="chip ${st[1]}">${st[0]}</span></div>
+      ${tl}
+      ${fl.length?`<div class="fields">${fl.map(([k,v])=>`<span><b>${k}:</b> ${esc(v)}</span>`).join("")}</div>`:""}
+      ${r.notas?`<p class="small muted" style="margin:6px 0 0;white-space:pre-wrap">${esc(r.notas)}</p>`:""}
+</div>
+      <div class="acts"><button class="iconbtn" data-edit-res="${esc(r.id)}" aria-label="Editar">${ICON.edit}</button></div>
+      ${r.tipo==="carro"&&(r.trecho==="dez"||r.trecho==="fev")?carBox(r.trecho):""}</div>`;}).join("")
+    : `<div class="empty">Nenhuma reserva ainda.</div>`;
+  const gtr=g=>g.trecho||"ferias";
+  const num=nm;
+  const general=S.gastos.filter(g=>!g.carro);
+  const groupHtml=([k,l])=>{
+    const gs=general.filter(g=>gtr(g)===k).sort((a,b)=>(a.data||"").localeCompare(b.data||""));
+    const resv=k==="ferias"?0:S.reservas.filter(r=>(r.trecho||"dez")===k).reduce((a,r)=>a+num(r.valor),0);
+    const cd=k==="ferias"?null:carData(k);
+    const prev=gs.reduce((a,g)=>a+num(g.previsto),0)+(cd?cd.prev:0), real=gs.reduce((a,g)=>a+num(g.valor),0)+(cd?cd.real:0);
+    return `<section class="card gcard"><div class="trip-head" style="justify-content:space-between"><h3>${esc(l)}</h3><button class="btn sm" data-add-g="${k}">+ Gasto</button></div>
+    <div class="tbl-wrap"><table><thead><tr><th>Data</th><th>O quê</th><th>Categoria</th><th class="num">Previsto</th><th class="num">Real</th><th></th></tr></thead><tbody>
+    ${k!=="ferias"?`<tr class="resrow"><td>—</td><td>Voos, carro e hotel (reservas acima)</td><td>Reservas</td><td class="num">—</td><td class="num">${money(resv)}</td><td></td></tr>
+      <tr class="resrow"><td>—</td><td>Combustível, pedágio, limpeza… (cartão do carro acima)</td><td>Carro alugado</td><td class="num">${money(cd.prev)}</td><td class="num">${money(cd.real)}</td><td></td></tr>`:""}
+    ${gs.length?gs.map(g=>{ const over=num(g.valor)>num(g.previsto)&&num(g.previsto)>0; const paid=num(g.valor)>0;
+      return `<tr><td>${esc(g.data?fmtShort(g.data):"—")}</td><td>${esc(g.descricao)}${g.obs?`<small class="muted" style="display:block">${esc(g.obs)}</small>`:""}</td><td>${esc(g.categoria||"")}</td><td class="num">${num(g.previsto)?money(g.previsto):"—"}</td><td class="num ${over?"over":paid?"paid":""}">${paid?money(g.valor):"—"}</td><td><button class="iconbtn" data-edit-g="${esc(g.id)}" aria-label="Editar">${ICON.edit}</button></td></tr>`;}).join(""):`<tr><td colspan="6" class="muted">Nenhum gasto anotado ainda.</td></tr>`}
+    </tbody><tfoot><tr><td colspan="3">Subtotal</td><td class="num">${money(prev)}</td><td class="num">${money(real+resv)}</td><td></td></tr></tfoot></table></div></section>`;
+  };
+  const cds=[carData("dez"),carData("fev")];
+  const allPrev=general.reduce((a,g)=>a+num(g.previsto),0)+cds.reduce((a,c)=>a+c.prev,0);
+  const allReal=S.gastos.reduce((a,g)=>a+num(g.valor),0), allRes=S.reservas.reduce((a,r)=>a+num(r.valor),0);
+  const est=allRes+general.reduce((t,g)=>t+(num(g.valor)>0?num(g.valor):num(g.previsto)),0)+cds.reduce((a,c)=>a+c.est,0);
+  view.innerHTML=`
+  <div class="sec-h" style="margin-top:0"><div><div class="ttl">${IC.plane}<h2>As duas viagens</h2></div><p>Voos, carro alugado e hotel em Chapecó. Os custos do carro (combustível, consumo, pedágio, limpeza) ficam dentro do cartão do carro.</p></div>
+    <button class="btn pri" id="addRes">+ Reserva</button></div>
+  <div class="grid g2">
+    <section class="card"><div class="trip-head"><h3>Busca · 12–13 dez</h3><span class="chip c-sky">Gerson + Bruna → com o Gustavo</span></div>${legs(by("dez"))}</section>
+    <section class="card"><div class="trip-head"><h3>Entrega · 6–7 fev</h3><span class="chip c-coral">com o Gustavo → Gerson + Bruna</span></div>${legs(by("fev"))}</section>
+  </div>
+  <div class="sec-h"><div><div class="ttl">${IC.piggy}<h2>Gastos</h2></div><p>Comida no aeroporto e na estrada, transporte até Guarulhos, passeios… Anote o <b>previsto</b> antes e o <b>real</b> depois de pagar. Valores acima do previsto ficam em vermelho.</p></div></div>
+  <div class="stats" style="margin-bottom:18px">
+    <div class="card stat"><b style="font-size:1.4rem">${money(allPrev)}</b>${IC.clipboard}<span>gastos previstos</span></div>
+    <div class="card stat"><b style="font-size:1.4rem">${money(allReal)}</b>${IC.piggy}<span>gastos já pagos</span></div>
+    <div class="card stat"><b style="font-size:1.4rem">${money(allRes)}</b>${IC.ticket}<span>reservas</span></div>
+    <div class="card stat"><b style="font-size:1.4rem">${money(est)}</b>${IC.star}<span>total estimado (pago ou previsto)</span></div>
+  </div>
+  <div class="grid" style="gap:18px">${G_TRECHOS.map(groupHtml).join("")}</div>`;
+  view.querySelector("#addRes").onclick=()=>openForm({title:"Nova reserva",fields:RES_FIELDS,data:{tipo:"voo",status:"pesquisar",trecho:"dez"},onInit:resInit,onSave:d=>save("reservas",uid(),d)});
+  view.querySelectorAll("[data-add-g]").forEach(b=>b.onclick=()=>{ const k=b.dataset.addG; openForm({title:"Novo gasto",fields:G_FIELDS,data:{trecho:k,data:k==="dez"?"2026-12-12":k==="fev"?"2027-02-06":today(),categoria:k==="ferias"?"Passeio":"Alimentação na estrada",quem:"Gerson"},onSave:d=>save("gastos",uid(),d)}); });
+  const needCar=k=>{ const c=S.reservas.find(r=>(r.trecho||"dez")===k&&r.tipo==="carro"); if(!c) toast("Cadastre primeiro a reserva do carro desta viagem."); return c; };
+  view.querySelectorAll("[data-car-prev]").forEach(b=>b.onclick=()=>{ const c=needCar(b.dataset.carPrev); if(c) openFuel(b.dataset.carPrev,c); });
+  view.querySelectorAll("[data-car-odo]").forEach(b=>b.onclick=()=>{ const c=needCar(b.dataset.carOdo); if(!c) return;
+    openForm({title:"Odômetro do carro",data:c,fields:[{k:"kmRet",label:"Km no painel na retirada",type:"number",half:true},{k:"kmDev",label:"Km no painel na devolução",type:"number",half:true},
+      {k:"tanque",label:"Regra do tanque",type:"select",opts:["Retira cheio, devolve cheio","Retira e devolve no mesmo nível","Outra"]},{k:"obsCarro",label:"Observações (avarias, fotos tiradas…)",type:"textarea"}],
+      onSave:d=>{ const {id:_,...rest}=c; save("reservas",c.id,{...rest,...d}); }}); });
+  const fillFields=[{k:"data",label:"Data",type:"date",half:true},{k:"posto",label:"Posto / cidade",half:true},{k:"litros",label:"Litros",type:"number",half:true},{k:"precoLitro",label:"Preço do litro (R$)",type:"number",half:true},{k:"valor",label:"Total pago (R$) — vazio = calcula",type:"number",half:true},{k:"quem",label:"Quem pagou",type:"select",opts:["Gerson","Bruna","Dividido"],half:true},{k:"obs",label:"Observação",type:"textarea",ph:"Ex.: tanque cheio na devolução"}];
+  const outFields=[{k:"descricao",label:"O que foi"},{k:"categoria",label:"Tipo",type:"select",opts:CAR_CATS,half:true},{k:"data",label:"Data",type:"date",half:true},{k:"previsto",label:"Previsto (R$)",type:"number",half:true},{k:"valor",label:"Real pago (R$)",type:"number",half:true},{k:"quem",label:"Quem pagou",type:"select",opts:["Gerson","Bruna","Dividido"],half:true},{k:"obs",label:"Observação",type:"textarea"}];
+  const fixFill=d=>{ const L=nm(d.litros), P=nm(d.precoLitro); let V=nm(d.valor); if(!V&&L&&P) V=Math.round(L*P*100)/100; let P2=P; if(!P&&L&&V) P2=Math.round(V/L*1000)/1000;
+    return {...d,litros:L,precoLitro:P2,valor:V,categoria:"Combustível",carro:true,descricao:"Abastecimento"+(d.posto?" — "+d.posto:"")}; };
+  view.querySelectorAll("[data-car-fill]").forEach(b=>b.onclick=()=>{ const k=b.dataset.carFill;
+    openForm({title:"Novo abastecimento",fields:fillFields,data:{data:tripDay(k),quem:"Gerson"},onSave:d=>save("gastos",uid(),{...fixFill(d),trecho:k})}); });
+  view.querySelectorAll("[data-car-out]").forEach(b=>b.onclick=()=>{ const k=b.dataset.carOut;
+    openForm({title:"Custo do carro",fields:outFields,data:{data:tripDay(k),categoria:"Pedágio",quem:"Gerson"},onSave:d=>save("gastos",uid(),{...d,trecho:k,carro:true})}); });
+  view.querySelectorAll("[data-edit-cg]").forEach(b=>b.onclick=()=>{ const g=S.gastos.find(x=>x.id===b.dataset.editCg); if(!g) return;
+    const isFill=g.categoria==="Combustível";
+    openForm({title:isFill?"Editar abastecimento":"Editar custo do carro",fields:isFill?fillFields:outFields,data:g,
+      onSave:d=>save("gastos",g.id,isFill?{...fixFill(d),trecho:g.trecho}:{...d,trecho:g.trecho,carro:true}),onDelete:()=>remove("gastos",g.id)}); });
+}
+function openFuel(k,car){
+  const root=document.getElementById("modal-root");
+  let st={}; try{ st=JSON.parse(localStorage.getItem("fuel")||"{}"); }catch(_){}
+  const v=(a,b)=>car&&car[a]!=null&&car[a]!==""?car[a]:(st[b]||"");
+  root.innerHTML=`<div class="scrim" id="scrim"><form class="modal form" id="fuel" role="dialog" aria-modal="true" aria-label="Prever combustível">
+    <h2>Prever combustível · ${k==="dez"?"busca (13/12)":"entrega (06/02)"}</h2>
+    <p class="small muted" style="margin:-6px 0 0">Chapecó → Três Passos → Chapecó. Veja a distância de um trecho no app de mapas e o consumo na ficha do carro alugado.</p>
+    <div class="row2"><label for="fu_km">Km de um trecho<input id="fu_km" type="number" inputmode="decimal" step="1" value="${esc(v("fuelKm","km"))}" placeholder="Ex.: 170"></label>
+    <label for="fu_ida">Ida e volta?<select id="fu_ida"><option value="2">Sim (×2)</option><option value="1" ${car&&String(car.fuelIda)==="1"?"selected":""}>Só um trecho</option></select></label></div>
+    <div class="row2"><label for="fu_kml">Consumo do carro (km/l)<input id="fu_kml" type="number" inputmode="decimal" step="0.1" value="${esc(v("fuelKml","kml"))}" placeholder="Ex.: 11"></label>
+    <label for="fu_preco">Preço do litro (R$)<input id="fu_preco" type="number" inputmode="decimal" step="0.01" value="${esc(v("fuelPreco","preco"))}" placeholder="Ex.: 6,29"></label></div>
+    <label for="fu_folga">Folga para trânsito e desvios<select id="fu_folga"><option value="1.1">+10%</option><option value="1" ${car&&String(car.fuelFolga)==="1"?"selected":""}>sem folga</option><option value="1.2" ${car&&String(car.fuelFolga)==="1.2"?"selected":""}>+20%</option></select></label>
+    <div class="fuelres" id="fu_res">Preencha os campos para ver a estimativa.</div>
+    <div class="mact"><div class="r"><button type="button" class="btn ghost" id="fu_cancel">Fechar</button><button class="btn pri" type="submit" id="fu_ok" disabled>Salvar previsão</button></div></div>
+  </form></div>`;
+  const $=q=>root.querySelector(q); let total=0, litros=0, kmT=0;
+  const calc=()=>{ const km=nm($("#fu_km").value), kml=nm($("#fu_kml").value), pr=nm($("#fu_preco").value);
+    kmT=km*Number($("#fu_ida").value); litros=kml?kmT/kml*Number($("#fu_folga").value):0; total=litros*pr;
+    if(km&&kml&&pr){ $("#fu_res").innerHTML=`<b>${money(total)}</b><span>${fmtN(kmT,0)} km · ${fmtN(litros)} litros</span>`; $("#fu_ok").disabled=false; }
+    else { $("#fu_res").textContent="Preencha os campos para ver a estimativa."; $("#fu_ok").disabled=true; } };
+  root.querySelectorAll("input,select").forEach(i=>i.addEventListener("input",calc));
+  const close=()=>{ root.innerHTML=""; };
+  $("#fu_cancel").onclick=close; $("#scrim").addEventListener("click",e=>{ if(e.target.id==="scrim") close(); });
+  $("#fuel").addEventListener("submit",e=>{ e.preventDefault(); if(!total||!car) return;
+    try{ localStorage.setItem("fuel",JSON.stringify({km:$("#fu_km").value,kml:$("#fu_kml").value,preco:$("#fu_preco").value})); }catch(_){}
+    const {id:_,...rest}=car;
+    save("reservas",car.id,{...rest,fuelKm:nm($("#fu_km").value),fuelIda:$("#fu_ida").value,fuelKml:nm($("#fu_kml").value),fuelPreco:nm($("#fu_preco").value),fuelFolga:$("#fu_folga").value,fuelKmTotal:kmT,fuelLitrosPrev:Math.round(litros*10)/10,fuelPrev:Math.round(total*100)/100});
+    close(); toast("Previsão de combustível salva!"); });
+  calc();
+}
+
+function rAgenda(){
+  const t=today(); const start=pd("2026-12-12"), end=pd("2027-02-07");
+  const weeks=[]; let cur=null;
+  for(let d=new Date(start); d<=end; d.setDate(d.getDate()+1)){
+    const s=iso(d); const monday = new Date(d); monday.setDate(d.getDate()-((d.getDay()+6)%7));
+    const wk=iso(monday);
+    if(!cur || cur.k!==wk){ cur={k:wk,days:[]}; weeks.push(cur); }
+    cur.days.push(s);
+  }
+  const pmap=Object.fromEntries(S.passeios.map(p=>[p.id,p]));
+  const fdays={}; S.fotos.forEach(f=>{ if(f.data) fdays[f.data]=(fdays[f.data]||0)+1; });
+  const tile = s => {
+    const d=pd(s), dd=S.dias[s]||{}; const wd=d.getDay();
+    const cls=["day"]; if(wd===0||wd===6) cls.push("we"); if(HOL[s]) cls.push("hol"); if(TRIPDAYS[s]) cls.push("trip"); if(s===t) cls.push("today");
+    const p=dd.passeioId && pmap[dd.passeioId];
+    const label = dd.plano || (p? p.nome : "") || TRIPDAYS[s] || HOL[s] || "";
+    const q=QUEM.find(x=>x[0]===dd.quem);
+    return `<button class="${cls.join(" ")}" data-day="${s}"><span class="dw">${WD[wd]} · ${MES[d.getMonth()]}</span><span class="dn">${d.getDate()}</span>
+      ${HOL[s]||TRIPDAYS[s]?`<span class="tag chip ${HOL[s]?"c-coral":"c-sky"}">${HOL[s]?"feriado":"viagem"}</span>`:""}
+      <span class="pl">${label?esc(label):'<span class="muted">+ planejar</span>'}</span>
+      ${q&&q[0]||fdays[s]?`<span class="who-tag chips">${q&&q[0]?`<span class="chip c-grape">${esc(q[0])}</span>`:""}${fdays[s]?`<span class="chip c-coral">📷 ${fdays[s]}</span>`:""}</span>`:""}</button>`;
+  };
+  view.innerHTML=`
+  <div class="sec-h" style="margin-top:0"><div><div class="ttl">${IC.calendar}<h2>Tabuleiro das férias</h2></div><p>Cada casinha é um dia. Toque para combinar o programa, quem fica com o Gustavo e o que levar.</p></div></div>
+  <div class="legend"><span><i style="background:var(--sun-soft)"></i>fim de semana</span><span><i style="background:var(--coral-soft)"></i>feriado</span><span><i style="background:var(--sky-soft)"></i>viagem</span><span><i style="background:var(--paper);outline:2px solid var(--coral)"></i>hoje</span></div>
+  ${weeks.map(w=>`<div class="week"><h3>Semana de ${fmtShort(w.k)}</h3><div class="board">${w.days.map(tile).join("")}</div></div>`).join("")}`;
+}
+function editDay(s){
+  const dd=S.dias[s]||{};
+  const popts=[["","— nenhum —"],...S.passeios.slice().sort((a,b)=>a.nome.localeCompare(b.nome)).map(p=>[p.id,p.nome])];
+  const extra = HOL[s]||TRIPDAYS[s];
+  openForm({title:fmtD(s)+(extra?" · "+extra:""),data:dd,fields:[
+    {k:"plano",label:"Programa do dia",type:"textarea",ph:"Ex.: manhã no Parque Salvador Arena, almoço em casa, tarde de Lego"},
+    {k:"passeioId",label:"Passeio da lista",type:"select",opts:popts},
+    {k:"quem",label:"Quem fica com o Gustavo",type:"select",opts:QUEM,half:true},
+    {k:"levar",label:"Levar",ph:"Abafador, lanche, protetor…",half:true},
+    {k:"notas",label:"Como foi / recado",type:"textarea",ph:"O que ele mais curtiu, algo para lembrar…"}],
+    onSave:d=>save("dias",s,d), onDelete: S.dias[s]?()=>remove("dias",s):null});
+}
+
+function linkBtn(u){
+  u=String(u||"").trim(); if(!u) return "";
+  if(!/^https?:\/\//i.test(u)) u="https://"+u;
+  let host=""; try{ host=new URL(u).hostname.replace(/^www\./,""); }catch(_){ return ""; }
+  const ig=/instagram\.com$/.test(host), tt=/tiktok\.com$/.test(host), yt=/(youtube\.com|youtu\.be)$/.test(host);
+  const label= ig?"Ver no Instagram": tt?"Ver no TikTok": yt?"Ver no YouTube": "Abrir link ("+host+")";
+  const cls= ig?"ig": tt?"tt": yt?"yt":"web";
+  return `<a class="plink ${cls}" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${ig?IGI:'<svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M10 14l10-10M14 4h6v6M20 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h5"/></svg>'}<span>${esc(label)}</span></a>`;
+}
+const IGI='<svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor" stroke="none"/></svg>';
+function rPasseios(){
+  const fs=[["todos","Todos"],["link","Do Instagram / links"],["gratis","Só grátis"],["calmo","Mais calmos"],["quero","Favoritos"],["feito","Já feitos"]];
+  let list=S.passeios.slice();
+  if(pFilter==="gratis") list=list.filter(p=>p.custo==="gratis");
+  if(pFilter==="link") list=list.filter(p=>p.link&&String(p.link).trim());
+  if(pFilter==="calmo") list=list.filter(p=>p.sensorial==="calmo");
+  if(pFilter==="quero") list=list.filter(p=>p.status==="quero"||(p.likes||[]).length);
+  if(pFilter==="feito") list=list.filter(p=>p.status==="feito");
+  const ord={quero:0,agendado:1,ideia:2,feito:3};
+  list.sort((a,b)=>(b.likes||[]).length-(a.likes||[]).length || (ord[a.status]??2)-(ord[b.status]??2) || (a.nome||"").localeCompare(b.nome||""));
+  view.innerHTML=`
+  <div class="sec-h" style="margin-top:0"><div><div class="ttl">${IC.pin}<h2>Ideias de passeio</h2></div><p>Grátis ou baratinhos, perto de casa. Viu um passeio legal no Instagram? Toque em <b>+ Ideia</b> e cole o link do post. Deem coração nos que gostarem.</p></div><button class="btn pri" id="addP">+ Ideia</button></div>
+  <div class="filters">${fs.map(([k,l])=>`<button class="fbtn" data-pf="${k}" aria-pressed="${pFilter===k}">${l}</button>`).join("")}</div>
+  ${list.length?`<div class="grid g3">${list.map(p=>{
+    const c=COST[p.custo]||COST.gratis, se=SENS[p.sensorial]||SENS.moderado, st=PST[p.status]||PST.ideia; const likes=p.likes||[]; const mine=me&&likes.includes(me);
+    return `<article class="card pcard"><button class="iconbtn edit" data-edit-p="${esc(p.id)}" aria-label="Editar">${ICON.edit}</button>
+      <div class="ptop"><span class="pic" style="background:${(CAT_IC[p.categoria]||CAT_IC.parque)[1]}">${(CAT_IC[p.categoria]||CAT_IC.parque)[0]}</span><div style="min-width:0"><h3>${esc(p.nome)}</h3><div class="place">${esc(p.cidade||"")}</div></div></div>
+      <div class="chips"><span class="chip ${c[1]}">${c[0]}</span><span class="chip ${se[1]}">${se[0]}</span><span class="chip ${st[1]}">${st[0]}</span></div>
+      ${p.dica?`<p>${esc(p.dica)}</p>`:""}
+      ${linkBtn(p.link)}
+      <div class="foot"><button class="heart ${mine?"on":""}" data-like="${esc(p.id)}" aria-pressed="${!!mine}">♥ ${likes.length}</button>
+      <button class="btn sm ghost" data-done="${esc(p.id)}">${p.status==="feito"?"Desmarcar":"Fizemos!"}</button></div></article>`;}).join("")}</div>`
+   :`<div class="empty">Nenhum passeio nesse filtro.</div>`}`;
+  view.querySelector("#addP").onclick=()=>openForm({title:"Nova ideia de passeio",fields:P_FIELDS,data:{custo:"gratis",sensorial:"calmo",status:"ideia",categoria:"parque"},onSave:d=>save("passeios",uid(),{...d,likes:[]})});
+}
+
+function rCuidados(){
+  const groups=CL_GROUPS.map(([k,l])=>({k,l,items:S.checklist.filter(c=>c.grupo===k).sort((a,b)=>(a.ordem||0)-(b.ordem||0))})).filter(g=>g.items.length);
+  const pf=S.perfil||{}; const filled=PERFIL_FIELDS.filter(f=>pf[f.k]);
+  view.innerHTML=`
+  <div class="sec-h" style="margin-top:0"><div><div class="ttl">${IC.clipboard}<h2>Checklist</h2></div><p>Marquem conforme forem resolvendo. Os dois veem em tempo real.</p></div><button class="btn pri" id="addC">+ Item</button></div>
+  <div class="grid g2">${groups.length?groups.map(g=>{const d=g.items.filter(i=>i.feito).length;return `<section class="card cl-group"><h3>${GRP_IC[g.k]||""}${esc(g.l)} <span class="chip ${d===g.items.length?"c-leaf":"c-muted"}">${d}/${g.items.length}</span></h3><ul class="cl">
+    ${g.items.map(i=>`<li class="${i.feito?"done":""}"><input type="checkbox" class="cbox" id="cb_${esc(i.id)}" data-check="${esc(i.id)}" ${i.feito?"checked":""} aria-label="${esc(i.texto)}">
+    <label class="tx" for="cb_${esc(i.id)}">${esc(i.texto)}${i.detalhe?`<small>${esc(i.detalhe)}</small>`:""}${i.prazo?`<small>até ${esc(fmtShort(i.prazo))}</small>`:""}</label>
+    <button class="iconbtn" data-edit-c="${esc(i.id)}" aria-label="Editar">${ICON.edit}</button></li>`).join("")}</ul></section>`}).join(""):`<div class="empty">Checklist vazio.</div>`}</div>
+
+  <div class="sec-h"><div><div class="ttl">${IC.star}<h2>Ficha do Gustavo</h2></div><p>Tudo o que vocês dois precisam saber no dia a dia. Preencham com a mãe dele antes da viagem.</p></div><button class="btn sun" id="edPerfil">Editar ficha</button></div>
+  <section class="card">${filled.length?`<dl class="kv">${filled.map(f=>`<dt>${esc(f.label)}</dt><dd>${esc(f.type==="date"?fmtD(pf[f.k]):pf[f.k])}</dd>`).join("")}</dl>`:`<div class="empty">Ficha em branco. Toque em "Editar ficha" para preencher remédios, alergias, comidas, o que acalma e o que incomoda.</div>`}</section>
+
+  <div class="sec-h"><div><h2>Contatos importantes</h2></div><button class="btn" id="addCt">+ Contato</button></div>
+  <section class="card">${S.contatos.length?`<div class="tbl-wrap"><table><thead><tr><th>Nome</th><th>Quem é</th><th>Telefone</th><th>Obs.</th><th></th></tr></thead><tbody>${S.contatos.map(c=>`<tr><td>${esc(c.nome)}</td><td>${esc(c.papel)}</td><td style="white-space:nowrap;user-select:all">${esc(c.telefone)}</td><td class="small">${esc(c.obs||"")}</td><td><button class="iconbtn" data-edit-ct="${esc(c.id)}" aria-label="Editar">${ICON.edit}</button></td></tr>`).join("")}</tbody></table></div>`:`<div class="empty">Adicionem a mãe do Gustavo, o pediatra, a terapeuta dele, a locadora e o hotel.</div>`}</section>
+
+  <div class="sec-h"><div><div class="ttl">${IC.care}<h2>Guia de cuidados</h2></div><p>Resumo das regras e dicas pesquisadas em out/2026. Confirmem com a companhia aérea perto da data.</p></div></div>
+  <section class="card guide">${GUIDE}</section>`;
+  view.querySelector("#addC").onclick=()=>openForm({title:"Novo item",fields:CL_FIELDS,data:{grupo:"documentos"},onSave:d=>save("checklist",uid(),{...d,feito:false,ordem:Date.now()})});
+  view.querySelector("#edPerfil").onclick=()=>openForm({title:"Ficha do Gustavo",fields:PERFIL_FIELDS,data:S.perfil,onSave:d=>save("perfil","gustavo",d)});
+  view.querySelector("#addCt").onclick=()=>openForm({title:"Novo contato",fields:CT_FIELDS,onSave:d=>save("contatos",uid(),d)});
+}
+
+const GUIDE = `
+<details open><summary>Documentos do Gustavo no avião</summary><ul>
+<li>Em voo dentro do Brasil, criança de até 16 anos viajando com o pai <b>não precisa de autorização</b> da mãe (Resolução CNJ 295/2019). Levem a <b>certidão de nascimento original</b> ou o RG dele; até 12 anos a certidão basta, mas o RG evita discussão no balcão.</li>
+<li>Vocês dois: documento oficial com foto (RG, CNH ou CNH digital).</li>
+<li>Por ser viagem de pais separados, vale levar uma <b>declaração simples da mãe</b> concordando com as datas (13/12 a 06/02), com assinatura reconhecida em cartório, e uma cópia do acordo de guarda/convivência, se houver. Não é exigência da companhia aérea, mas protege todo mundo se surgir alguma dúvida no caminho.</li>
+<li>A companhia deve colocar a criança sentada ao lado do responsável mesmo sem pagar marcação de assento (regra da ANAC). Confiram isso no check-in.</li>
+</ul></details>
+<details><summary>Autismo no aeroporto: peçam atendimento especial</summary><ul>
+<li>Informem na compra da passagem que o Gustavo é autista e peçam <b>assistência especial</b>; reforcem pelo canal da companhia com pelo menos 72 h de antecedência. Isso dá direito a atendimento prioritário em todas as etapas.</li>
+<li>Levem a <b>CIPTEA</b> (carteira da pessoa com TEA, Lei 13.977/2020) ou o laudo, e usem o <b>cordão de girassol</b>, que sinaliza deficiência oculta (Lei 14.624/2023).</li>
+<li>Vários aeroportos têm sala multissensorial e fila prioritária. Perguntem no balcão de Chapecó e de Guarulhos.</li>
+<li>Prepararem antes: fotos do avião, do aeroporto e do caminho num "livrinho da viagem" ajuda muito na antecipação. Abafador de ruído, fone, tablet carregado e lanche que ele já conhece vão na mochila.</li>
+</ul></details>
+<details><summary>Carro alugado e estrada</summary><ul>
+<li>Pela regra do Contran, criança de até 10 anos viaja no banco de trás, e quem ainda não tem 1,45 m usa <b>assento de elevação</b>. Reservem o assento junto com o carro (ou levem um).</li>
+<li>O domingo 13/12 é puxado: Chapecó → Três Passos → Chapecó → voo. Confiram o tempo de estrada no app de mapas e escolham o voo de volta com folga de pelo menos 3 h depois da devolução do carro.</li>
+<li>Façam a entrega do carro com tanque conforme o contrato e fotografem o painel e a lataria na retirada.</li>
+</ul></details>
+<details><summary>Primeiros dias: reencontro depois de quase um ano</summary><ul>
+<li>Façam algumas videochamadas antes de dezembro mostrando a casa, o quarto dele, a Bruna e o filho dela. Quanto mais ele souber o que vai encontrar, menor a ansiedade.</li>
+<li>Montem uma <b>agenda visual</b> (desenhos ou fotos) com o que acontece em cada dia. A aba Agenda serve de base.</li>
+<li>Combinem com a mãe um horário fixo de videochamada (ex.: todo dia às 19h). Rotina previsível acalma.</li>
+<li>Mantenham horários de sono e refeições parecidos com os de casa nos primeiros dias, e só depois introduzam novidades.</li>
+<li>Deixem um cantinho só dele, tranquilo, para quando o dia ficar intenso.</li>
+</ul></details>
+<details><summary>Dois meninos autistas, necessidades diferentes</summary><ul>
+<li>Grau 1 e grau 3 pedem ritmos diferentes. Alternem programas juntos (curtos e calmos) com momentos separados, cada um com um adulto.</li>
+<li>Prefiram horários de menos movimento (manhã cedo, dias úteis) e lugares com saída fácil.</li>
+<li>Usem o selo "Calmo / Moderado / Agitado" dos passeios. Comecem pelos calmos.</li>
+<li>Dois abafadores, dois kits de lanche, dois "objetos de conforto": evitem disputa por itens.</li>
+</ul></details>
+<details><summary>Natal, Réveillon e calor</summary><ul>
+<li>Fogos e festas são o pico de barulho do ano: abafador por perto em 24/12 e 31/12, e um plano B tranquilo em casa.</li>
+<li>Dezembro e janeiro em SP têm calor forte e chuva de fim de tarde: passeios ao ar livre de manhã, protetor solar, garrafinha e boné.</li>
+<li>Levem a carteirinha do SUS/plano de saúde e anotem na Ficha os remédios e a dose de cada um. Medicamento de uso contínuo vai na bagagem de mão com a receita.</li>
+</ul></details>
+<div class="note"><b>Importante:</b> isto é orientação geral, não aconselhamento jurídico. Se houver qualquer desacordo com a mãe sobre a viagem, conversem com a Defensoria Pública ou um advogado antes de dezembro.</div>`;
+
+function rMural(){
+  const prevMsg=(view.querySelector("#msg")||{}).value||""; const hadFocus=document.activeElement&&document.activeElement.id==="msg";
+  const posts=S.mural.slice().sort((a,b)=>(b.em||"").localeCompare(a.em||""));
+  view.innerHTML=`
+  <div class="sec-h" style="margin-top:0"><div><div class="ttl">${IC.bubble}<h2>Mural do casal</h2></div><p>Ideias, recados, links de passeio, lembretes. Tudo aparece na hora para o outro.</p></div></div>
+  <form class="compose" id="compose"><textarea id="msg" placeholder="Escreva uma ideia ou recado…" aria-label="Mensagem"></textarea>
+    <div style="display:flex;flex-direction:column;gap:8px"><select id="mtipo" aria-label="Tipo" style="border:2px solid var(--ink);border-radius:10px;padding:6px;background:var(--paper)"><option>Ideia</option><option>Recado</option><option>Lembrete</option><option>Lembrança</option></select>
+    <button class="btn pri" type="submit">Colar no mural</button></div></form>
+  ${posts.length?`<div class="notes">${posts.map(p=>`<div class="post"><div class="by"><span>${esc(p.tipo||"Recado")} · ${esc(names[p.autor]||"Alguém")}</span><span>${esc(p.em?new Date(p.em).toLocaleDateString("pt-BR",{day:"2-digit",month:"short"}):"")} ${p.autor===me||!p.autor?`<button class="iconbtn" data-del-post="${esc(p.id)}" aria-label="Apagar" style="padding:0 4px">×</button>`:""}</span></div><p>${esc(p.texto)}</p></div>`).join("")}</div>`
+   :`<div class="empty" style="margin-top:16px">O mural está vazio. Que tal colar a primeira ideia?</div>`}`;
+  const ta=view.querySelector("#msg"); ta.value=prevMsg; if(hadFocus) ta.focus();
+  view.querySelector("#compose").addEventListener("submit",e=>{e.preventDefault(); const t=view.querySelector("#msg").value.trim(); if(!t) return;
+    view.querySelector("#msg").value=""; save("mural",uid(),{texto:t,tipo:view.querySelector("#mtipo").value,autor:me||"",em:new Date().toISOString()}); });
+}
+
+
+
+// ---------- Pedidos do Gu ----------
+const DTIPOS=[["lugar","Lugar",()=>IC.pin,"var(--sky-soft)"],["comida","Comida",()=>IC.icecream,"var(--coral-soft)"],["brincadeira","Brincadeira",()=>IC.balloon,"var(--grape-soft)"],["filme","Filme / desenho",()=>IC.popcorn,"var(--sun-soft)"],["comprar","Comprar",()=>IC.gift,"var(--leaf-soft)"],["outro","Outro",()=>IC.star,"var(--sun-soft)"]];
+const DT=Object.fromEntries(DTIPOS.map(t=>[t[0],t]));
+const DST={pedido:["Pediu!","c-coral"],combinado:["Combinado","c-sky"],feito:["Realizado ✓","c-leaf"]};
+let dTipo="lugar", dFiltro="todos";
+const D_FIELDS=[{k:"texto",label:"O que o Gu pediu"},{k:"tipo",label:"Tipo",type:"select",opts:DTIPOS.map(t=>[t[0],t[1]]),half:true},
+  {k:"vontade",label:"Quanto ele quer",type:"select",opts:[["1","Quer ★"],["2","Quer muito ★★"],["3","Quer MUITO MESMO ★★★"]],half:true},
+  {k:"status",label:"Situação",type:"select",opts:[["pedido","Pediu!"],["combinado","Combinado"],["feito","Realizado ✓"]],half:true},
+  {k:"quando",label:"Combinado para",type:"date",half:true},
+  {k:"nota",label:"Detalhes",type:"textarea",ph:"Como ele falou, onde viu, sabor, nome do lugar…"}];
+function rDesejos(){
+  const prevW=(view.querySelector("#wtexto")||{}).value||""; const hadF=document.activeElement&&document.activeElement.id==="wtexto";
+  let list=S.desejos.slice();
+  const counts={pedido:0,combinado:0,feito:0}; list.forEach(d=>counts[d.status||"pedido"]++);
+  if(dFiltro!=="todos") list=list.filter(d=>(dFiltro in DST)?(d.status||"pedido")===dFiltro:d.tipo===dFiltro);
+  const ord={pedido:0,combinado:1,feito:2};
+  list.sort((a,b)=>(ord[a.status||"pedido"]-ord[b.status||"pedido"])||(nm(b.vontade)-nm(a.vontade))||(b.em||"").localeCompare(a.em||""));
+  view.innerHTML=`
+  <div class="sec-h" style="margin-top:0"><div><div class="ttl">${IC.wish}<h2>O Gu pediu!</h2></div><p>Lugares que ele quer conhecer, comidas que quer comer, brincadeiras, filmes, coisas que viu e gostou. Anote na hora que ele falar, com as palavras dele.</p></div></div>
+  <section class="card wishadd">
+    <div class="wtipos" role="radiogroup" aria-label="Tipo de pedido">${DTIPOS.map(([k,l,ic,bg])=>`<button class="wtipo" role="radio" aria-checked="${dTipo===k}" data-dt="${k}" style="--wbg:${bg}">${ic()}<span>${l}</span></button>`).join("")}</div>
+    <form class="wform" id="wform"><input id="wtexto" placeholder="${{lugar:"Ex.: “Quero ir no aquário!”",comida:"Ex.: “Quero comer pastel de feira”",brincadeira:"Ex.: “Vamos fazer guerra de travesseiro?”",filme:"Ex.: “Quero ver o filme do dinossauro”",comprar:"Ex.: “Um carrinho de controle remoto”",outro:"Ex.: “Quero dormir na barraca”"}[dTipo]}" aria-label="O que ele pediu" autocomplete="off">
+      <div class="wstars" role="radiogroup" aria-label="Quanto ele quer">${[1,2,3].map(n=>`<button type="button" class="wstar" data-ws="${n}" aria-label="${n} estrela${n>1?"s":""}">★</button>`).join("")}</div>
+      <button class="btn pri" type="submit">Anotar pedido</button></form>
+  </section>
+  <div class="wcounts"><span class="chip c-coral">${counts.pedido} esperando</span><span class="chip c-sky">${counts.combinado} combinados</span><span class="chip c-leaf">${counts.feito} realizados</span></div>
+  <div class="filters">${[["todos","Todos"],["pedido","Esperando"],["combinado","Combinados"],["feito","Realizados"],...DTIPOS.map(t=>[t[0],t[1]])].map(([k,l])=>`<button class="fbtn" data-df="${k}" aria-pressed="${dFiltro===k}">${l}</button>`).join("")}</div>
+  ${list.length?`<div class="grid g3">${list.map(d=>{const t=DT[d.tipo]||DT.outro; const st=DST[d.status||"pedido"]; const v=nm(d.vontade)||1;
+    return `<article class="card wcard ${d.status==="feito"?"done":""}" style="--wbg:${t[3]}">
+      <button class="iconbtn edit" data-edit-d="${esc(d.id)}" aria-label="Editar">${ICON.edit}</button>
+      <div class="wtop"><span class="wic">${t[2]()}</span><div style="min-width:0"><span class="wtype">${esc(t[1])}</span><p class="wtxt">“${esc(d.texto)}”</p></div></div>
+      <div class="chips"><span class="chip ${st[1]}">${st[0]}</span><span class="chip c-sun">${"★".repeat(v)}</span>${d.quando?`<span class="chip c-grape">${esc(fmtShort(d.quando))}</span>`:""}${d.passeioId?`<span class="chip c-sky">na lista de passeios</span>`:""}</div>
+      ${d.nota?`<p class="small" style="margin:0">${esc(d.nota)}</p>`:""}
+      <div class="foot"><span class="small muted">${esc(d.em?new Date(d.em).toLocaleDateString("pt-BR",{day:"2-digit",month:"short"}):"")}${d.autor&&names[d.autor]?" · anotado por "+esc(names[d.autor]):""}</span>
+        <span class="wacts">${(d.tipo==="lugar"||d.tipo==="brincadeira")&&!d.passeioId?`<button class="btn sm ghost" data-d2p="${esc(d.id)}">Virar passeio</button>`:""}${d.status!=="feito"?`<button class="btn sm sun" data-dok="${esc(d.id)}">Realizado!</button>`:""}</span></div>
+    </article>`;}).join("")}</div>`
+  :`<div class="empty"><div style="width:84px;margin:0 auto 8px">${IC.wish}</div>${S.desejos.length?"Nenhum pedido nesse filtro.":"Nenhum pedido ainda. Quando o Gu falar “eu quero…”, anote aqui em cima!"}</div>`}`;
+  { const i=view.querySelector("#wtexto"); i.value=prevW; if(hadF) i.focus(); }
+  let vont=1; const paint=()=>view.querySelectorAll(".wstar").forEach(b=>b.classList.toggle("on",nm(b.dataset.ws)<=vont));
+  paint();
+  view.querySelectorAll(".wstar").forEach(b=>b.onclick=()=>{ vont=nm(b.dataset.ws); paint(); });
+  view.querySelectorAll("[data-dt]").forEach(b=>b.onclick=()=>{ const keep=view.querySelector("#wtexto").value; dTipo=b.dataset.dt; render(); const i=view.querySelector("#wtexto"); i.value=keep; i.focus(); });
+  view.querySelector("#wform").addEventListener("submit",e=>{ e.preventDefault(); const t=view.querySelector("#wtexto").value.trim(); if(!t){ view.querySelector("#wtexto").focus(); return; }
+    view.querySelector("#wtexto").value="";
+    save("desejos",uid(),{texto:t,tipo:dTipo,vontade:String(vont),status:"pedido",quando:"",nota:"",autor:me||"",em:new Date().toISOString()}); toast("Pedido anotado!"); confetti(e.submitter||view.querySelector("#wform button")); });
+  view.querySelectorAll("[data-df]").forEach(b=>b.onclick=()=>{ dFiltro=b.dataset.df; render(); });
+  view.querySelectorAll("[data-edit-d]").forEach(b=>b.onclick=()=>{ const d=S.desejos.find(x=>x.id===b.dataset.editD); if(!d) return;
+    openForm({title:"Pedido do Gu",fields:D_FIELDS,data:{...d,vontade:String(d.vontade||"1")},onSave:x=>save("desejos",d.id,x),onDelete:()=>remove("desejos",d.id)}); });
+  view.querySelectorAll("[data-dok]").forEach(b=>b.onclick=()=>{ const d=S.desejos.find(x=>x.id===b.dataset.dok); if(!d) return; confetti(b); const {id:_,...r}=d; save("desejos",d.id,{...r,status:"feito",feitoEm:today()}); toast("Pedido realizado! 🎉"); });
+  view.querySelectorAll("[data-d2p]").forEach(b=>b.onclick=async()=>{ const d=S.desejos.find(x=>x.id===b.dataset.d2p); if(!d) return; const pid=uid();
+    await save("passeios",pid,{nome:d.texto.replace(/^[“"]|[”"]$/g,""),cidade:"",custo:"barato",sensorial:"moderado",status:"quero",categoria:d.tipo==="lugar"?"parque":"casa",dica:"Pedido do Gu."+(d.nota?" "+d.nota:""),link:"",likes:[]});
+    const {id:_,...r}=d; await save("desejos",d.id,{...r,passeioId:pid,status:d.status==="pedido"?"combinado":d.status}); toast("Foi para a lista de passeios!"); });
+}
+
+// ---------- Fotos ----------
+const HUMOR=[["amou","Amou! 🤩"],["feliz","Feliz 😄"],["tranquilo","Tranquilo 🙂"],["cansado","Cansado 😴"],["dificil","Dia difícil 🫂"]];
+const STICKERS=["⭐","❤️","🏆","🌈","😂","🎉","🦖","🚀","🍦","🌞"];
+const PESSOAS=["Gustavo","Gerson","Bruna","Enzo","Vovô Luiz","Vovó Conceição","Lilian","Paulo","Paulinho"];
+const fotoUrl=f=>f.assetId?(PHOTOS[f.assetId]||""):"";
+const MESES_F=[["todos","Todos"],["2026-12","Dezembro"],["2027-01","Janeiro"],["2027-02","Fevereiro"]];
+function rFotos(){
+  let list=S.fotos.slice().sort((a,b)=>((b.data||"")+(b.em||"")).localeCompare((a.data||"")+(a.em||"")));
+  if(fotoMes!=="todos") list=list.filter(f=>(f.data||"").startsWith(fotoMes));
+  const n=S.fotos.length;
+  view.innerHTML=`
+  <div class="sec-h" style="margin-top:0"><div><div class="ttl">${IC.camera}<h2>Nossos momentos</h2></div><p>Cada foto vira um polaroid colado no mural, com a história do dia, o humor do Gustavo e a frase que ele soltou.</p></div>
+    <div class="fbtns">${assets?`<button class="btn sun" id="shotF">${IC.camera}<span>Tirar foto agora</span></button><button class="btn" id="selfF">Selfie</button>`:""}<button class="btn pri" id="addF">+ Novo momento</button></div></div>
+  <div class="fhead"><div class="filters" style="margin:0">${MESES_F.map(([k,l])=>`<button class="fbtn" data-fm="${k}" aria-pressed="${fotoMes===k}">${l}</button>`).join("")}</div>
+    <span class="fcount">${n===0?"o álbum está esperando!":n===1?"1 momento guardado":n+" momentos guardados"}</span></div>
+  ${!assets?`<div class="banner" style="margin-bottom:12px">Este navegador não deixou guardar fotos. Dá para registrar o momento sem foto e colocar depois.</div>`:""}
+  ${list.length?`<div class="wall">${list.map(f=>{
+    const u=fotoUrl(f); const hm=HUMOR.find(x=>x[0]===f.humor);
+    return `<button class="polaroid" data-foto="${esc(f.id)}"><span class="tape"></span>
+      ${u?`<img class="ph" src="${esc(u)}" alt="${esc(f.titulo||"Foto")}" loading="lazy">`:`<span class="noph">${IC.camera}</span>`}
+      ${hm?`<span class="mood">${esc(hm[1])}</span>`:""}${f.sticker?`<span class="stk">${esc(f.sticker)}</span>`:""}
+      <span class="cap">${esc(f.titulo||"Sem título")}</span>
+      <span class="sub"><span>${esc(f.data?fmtShort(f.data):"")}${f.local?" · "+esc(f.local):""}</span><span>♥ ${(f.likes||[]).length}</span></span></button>`;}).join("")}</div>`
+  :`<div class="empty"><div style="width:84px;margin:0 auto 8px">${IC.camera}</div>Nenhum momento ${fotoMes==="todos"?"ainda":"neste mês"}. Toque em <b>+ Novo momento</b> e cole a primeira foto!</div>`}`;
+  view.querySelector("#addF").onclick=()=>openFoto({data:today(),quem:["Gustavo"]});
+  const sh=view.querySelector("#shotF"); if(sh) sh.onclick=()=>openFoto({data:today(),quem:["Gustavo"]},null,{shoot:"cam"});
+  const sf=view.querySelector("#selfF"); if(sf) sf.onclick=()=>openFoto({data:today(),quem:["Gustavo"]},null,{shoot:"self"});
+}
+
+async function shrink(file){
+  try{
+    const bmp=await createImageBitmap(file);
+    const max=1600, k=Math.min(1,max/Math.max(bmp.width,bmp.height));
+    const c=document.createElement("canvas"); c.width=Math.round(bmp.width*k); c.height=Math.round(bmp.height*k);
+    c.getContext("2d").drawImage(bmp,0,0,c.width,c.height);
+    return await new Promise(r=>c.toBlob(b=>r(b||file),"image/jpeg",.85));
+  }catch(_){ return file; }
+}
+
+function openFoto(data, id, opts){
+  const root=document.getElementById("modal-root");
+  const pOpts=[["","— nenhum —"],...S.passeios.slice().sort((a,b)=>(a.nome||"").localeCompare(b.nome||"")).map(p=>[p.id,p.nome])];
+  const quem=new Set(data.quem||[]);
+  const cur=fotoUrl(data);
+  root.innerHTML=`<div class="scrim" id="scrim"><form class="modal form" id="fform" role="dialog" aria-modal="true" aria-label="Momento">
+    <h2>${id?"Editar momento":"Novo momento"}</h2>
+    ${assets?`<div class="dropzone" id="dz">${cur?`<img src="${esc(cur)}" alt="">`:`<span style="width:64px">${IC.camera}</span>`}<span id="dzt">${cur?"Escolha abaixo para trocar a foto":"Tire a foto agora ou escolha da galeria"}</span></div>
+    <div class="picks"><label class="pick pk-cam" for="f_cam">${IC.camera}<span>Tirar foto</span><input id="f_cam" type="file" accept="image/*" capture="environment"></label>
+      <label class="pick pk-self" for="f_self"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><g stroke="var(--ink)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><circle cx="24" cy="22" r="13" fill="var(--sun)"/><circle cx="19" cy="20" r="1.8" fill="var(--ink)" stroke="none"/><circle cx="29" cy="20" r="1.8" fill="var(--ink)" stroke="none"/><path d="M18 26c3 4 9 4 12 0" fill="none"/><path d="M8 40c3-4 8-5 16-5s13 1 16 5" fill="var(--coral)"/><path d="M38 8l2 3 3.5.5-2.5 2.5.5 3.5-3.5-1.7-3.5 1.7.5-3.5-2.5-2.5 3.5-.5z" fill="var(--sun)" stroke-width="1.4"/></g></svg><span>Selfie</span><input id="f_self" type="file" accept="image/*" capture="user"></label>
+      <label class="pick pk-gal" for="f_file"><svg class="ic" viewBox="0 0 48 48" aria-hidden="true"><g stroke="var(--ink)" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"><rect x="10" y="6" width="30" height="30" rx="4" fill="var(--sky-soft)" transform="rotate(8 25 21)"/><rect x="6" y="12" width="30" height="30" rx="4" fill="#fff"/><circle cx="15" cy="21" r="3" fill="var(--sun)"/><path d="M6 36l9-9 7 7 5-5 9 9v1a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3z" fill="var(--leaf)"/></g></svg><span>Da galeria</span><input id="f_file" type="file" accept="image/*"></label></div>`
+      :`<div class="banner">Este navegador não deixou guardar fotos. O registro fica salvo sem a imagem.</div>`}
+    <label for="f_titulo">Título do momento<input id="f_titulo" value="${esc(data.titulo||"")}" placeholder="Ex.: Primeira vez vendo as carpas gigantes!"></label>
+    <div class="row2"><label for="f_data">Data<input id="f_data" type="date" value="${esc(data.data||"")}"></label>
+    <label for="f_local">Onde<input id="f_local" value="${esc(data.local||"")}" placeholder="Parque, casa, praia…"></label></div>
+    <label for="f_passeio">Passeio da lista<select id="f_passeio">${pOpts.map(([v,l])=>`<option value="${esc(v)}" ${data.passeioId===v?"selected":""}>${esc(l)}</option>`).join("")}</select></label>
+    <div><b style="font-size:.88rem">Quem estava</b><div class="togs" style="margin-top:6px">${PESSOAS.map((pn,i)=>`<label class="tog"><input type="checkbox" id="q_${i}" value="${esc(pn)}" ${quem.has(pn)?"checked":""}><span>${esc(pn)}</span></label>`).join("")}</div></div>
+    <label for="f_humor">Como o Gustavo estava<select id="f_humor"><option value="">—</option>${HUMOR.map(([v,l])=>`<option value="${v}" ${data.humor===v?"selected":""}>${esc(l)}</option>`).join("")}</select></label>
+    <label for="f_destaque">O que ele mais curtiu<textarea id="f_destaque" placeholder="Ex.: dar comida para os peixes e o escorregador">${esc(data.destaque||"")}</textarea></label>
+    <label for="f_frase">Frase do dia (algo que ele disse)<input id="f_frase" value="${esc(data.frase||"")}" placeholder="“Pai, os peixes têm bigode!”"></label>
+    <label for="f_historia">A história desse momento<textarea id="f_historia" placeholder="Conte como foi, o que aconteceu de engraçado, o que vocês sentiram…">${esc(data.historia||"")}</textarea></label>
+    <div><b style="font-size:.88rem">Adesivo</b><div class="stkpick" style="margin-top:6px">${["",...STICKERS].map((st,i)=>`<label class="tog"><input type="radio" name="stk" id="s_${i}" value="${st}" ${(data.sticker||"")===st?"checked":""}><span>${st||"sem"}</span></label>`).join("")}</div></div>
+    <p class="upl" id="upl" hidden></p>
+    <div class="mact">${id?'<button type="button" class="btn ghost sm" id="fdel">Apagar</button>':''}<div class="r"><button type="button" class="btn ghost" id="fcancel">Cancelar</button><button class="btn pri" type="submit" id="fsave">Colar no mural</button></div></div>
+  </form></div>`;
+  let file=null, armed=false, busy=false;
+  const close=()=>{ if(busy) return; root.innerHTML=""; document.removeEventListener("keydown",onKey); };
+  const onKey=e=>{ if(e.key==="Escape") close(); };
+  document.addEventListener("keydown",onKey);
+  root.querySelector("#scrim").addEventListener("click",e=>{ if(e.target.id==="scrim") close(); });
+  root.querySelector("#fcancel").onclick=close;
+  ["#f_file","#f_cam","#f_self"].forEach(sel=>{ const fi=root.querySelector(sel); if(!fi) return;
+    fi.addEventListener("change",()=>{ const f=fi.files&&fi.files[0]; if(!f) return; file=f;
+      const dz=root.querySelector("#dz"); const u=URL.createObjectURL(file);
+      const old=dz.querySelector("img,span:not(#dzt)"); if(old) old.remove();
+      const im=document.createElement("img"); im.src=u; im.alt=""; dz.prepend(im); root.querySelector("#dzt").textContent="Foto pronta! Se quiser, troque abaixo";
+      const t=root.querySelector("#f_titulo"); if(t&&!t.value) setTimeout(()=>t.focus(),50); }); });
+  if(opts&&opts.shoot&&assets){ const inp=root.querySelector(opts.shoot==="self"?"#f_self":"#f_cam"); if(inp) inp.click(); }
+  if(id) root.querySelector("#fdel").onclick=async e=>{ if(!armed){armed=true;e.target.textContent="Toque de novo para apagar";return;}
+    const aid=data.assetId; root.innerHTML=""; await remove("fotos",id); if(aid&&assets){ try{ await assets.delete(aid); }catch(_){} } };
+  root.querySelector("#fform").addEventListener("submit",async e=>{ e.preventDefault(); if(busy) return;
+    const out={...data}; delete out.id;
+    out.titulo=root.querySelector("#f_titulo").value.trim(); out.data=root.querySelector("#f_data").value; out.local=root.querySelector("#f_local").value.trim();
+    out.passeioId=root.querySelector("#f_passeio").value; out.humor=root.querySelector("#f_humor").value;
+    out.destaque=root.querySelector("#f_destaque").value; out.frase=root.querySelector("#f_frase").value.trim(); out.historia=root.querySelector("#f_historia").value;
+    out.quem=PESSOAS.filter((_,i)=>root.querySelector("#q_"+i).checked);
+    out.sticker=(root.querySelector('input[name=stk]:checked')||{}).value||"";
+    if(!id){ out.autor=me||""; out.em=new Date().toISOString(); out.likes=[]; }
+    if(file && assets){
+      busy=true; const upl=root.querySelector("#upl"); upl.hidden=false; upl.textContent="Guardando a foto…"; root.querySelector("#fsave").disabled=true;
+      try{ const blob=await shrink(file); const r=await assets.upload(blob,{type:blob.type&&/^image\/(jpeg|png|gif|webp)$/.test(blob.type)?blob.type:"image/jpeg"});
+        const oldA=out.assetId; out.assetId=r.id; if(oldA&&oldA!==r.id){ try{ await assets.delete(oldA); }catch(_){} } }
+      catch(err){ busy=false; root.querySelector("#fsave").disabled=false;
+        const c=err&&err.code; upl.textContent= c==="too_large"?"A foto é grande demais. Tente outra.": c==="unsupported_type"?"Esse formato de imagem não é aceito. Use JPG ou PNG.": c==="quota_or_state"?"O espaço de fotos acabou. Apague algumas antigas.":"Não consegui guardar a foto. Veja se o aparelho tem espaço livre."; return; }
+      busy=false;
+    }
+    root.innerHTML=""; document.removeEventListener("keydown",onKey);
+    await save("fotos",id||uid(),out);
+    if(!id) toast("Momento colado no mural!");
+  });
+}
+
+function openFotoDetail(f){
+  const root=document.getElementById("modal-root"); const u=fotoUrl(f); const hm=HUMOR.find(x=>x[0]===f.humor);
+  const p=f.passeioId&&S.passeios.find(x=>x.id===f.passeioId); const likes=f.likes||[]; const mine=likes.includes(me||"eu");
+  const box=(t,v)=>v?`<div class="dbox"><b>${t}</b><p>${esc(v)}</p></div>`:"";
+  root.innerHTML=`<div class="scrim" id="scrim"><div class="modal detail" role="dialog" aria-modal="true" aria-label="${esc(f.titulo||"Momento")}">
+    ${u?`<img class="big" src="${esc(u)}" alt="${esc(f.titulo||"")}">`:""}
+    <div class="dtitle">${f.sticker?esc(f.sticker)+" ":""}${esc(f.titulo||"Sem título")}</div>
+    <div class="chips">${f.data?`<span class="chip c-sky">${esc(fmtD(f.data))}</span>`:""}${f.local?`<span class="chip c-leaf">${esc(f.local)}</span>`:""}${hm?`<span class="chip c-sun">${esc(hm[1])}</span>`:""}${p?`<span class="chip c-grape">${esc(p.nome)}</span>`:""}</div>
+    ${f.frase?`<p class="quote">“${esc(f.frase.replace(/^[“"]|[”"]$/g,""))}”</p>`:""}
+    <div class="dgrid">${box("Quem estava",(f.quem||[]).join(", "))}${box("O que ele mais curtiu",f.destaque)}${box("A história",f.historia)}</div>
+    <p class="small muted" style="margin:10px 0 0">Colado por ${esc(names[f.autor]||"alguém")}${f.em?" em "+esc(new Date(f.em).toLocaleDateString("pt-BR")):""}</p>
+    <div class="mact"><button class="heart ${mine?"on":""}" id="dlike">♥ ${likes.length}</button><div class="r"><button class="btn ghost" id="dedit">Editar</button><button class="btn sun" id="dclose">Fechar</button></div></div>
+  </div></div>`;
+  const close=()=>{ root.innerHTML=""; document.removeEventListener("keydown",onKey); };
+  const onKey=e=>{ if(e.key==="Escape") close(); }; document.addEventListener("keydown",onKey);
+  root.querySelector("#scrim").addEventListener("click",e=>{ if(e.target.id==="scrim") close(); });
+  root.querySelector("#dclose").onclick=close;
+  root.querySelector("#dedit").onclick=()=>{ close(); openFoto(f,f.id); };
+  root.querySelector("#dlike").onclick=e=>{ const k=me||"eu"; const L=new Set(f.likes||[]); L.has(k)?L.delete(k):(L.add(k),confetti(e.currentTarget)); const {id:_,...rest}=f; f.likes=[...L]; e.currentTarget.textContent="♥ "+L.size; e.currentTarget.classList.toggle("on",L.has(k)); save("fotos",f.id,{...rest,likes:[...L]}); };
+}
+
+// ---------- eventos ----------
+view.addEventListener("error",e=>{ const t=e.target; if(t&&t.classList&&t.classList.contains("ph")){ const sp=document.createElement("span"); sp.className="noph"; sp.innerHTML=IC.camera; t.replaceWith(sp); } },true);
+const TAB_IC={inicio:IC.house,viagens:IC.plane,agenda:IC.calendar,passeios:IC.pin,cuidados:IC.care,mural:IC.bubble,fotos:IC.camera,desejos:IC.wish,bilhetes:IC.ticket};
+{ const bs=document.querySelector(".brand svg"); if(bs) bs.outerHTML=`<span style="width:52px;height:52px;border-radius:50%;background:var(--sun);border:2.5px solid var(--ink);display:grid;place-items:center;flex:none;transform:rotate(-8deg)">${IC.plane.replace('class="ic ic-plane "','class="ic ic-plane" width="40" height="40"')}</span>`; }
+document.querySelectorAll(".tab").forEach(b=>{ const o=b.querySelector("svg"); if(o) o.outerHTML=TAB_IC[b.dataset.tab]; });
+document.querySelector(".tabs").addEventListener("click",e=>{ const b=e.target.closest(".tab"); if(!b) return; go(b.dataset.tab); });
+function go(t){ tab=t; try{history.replaceState(null,"","#"+t)}catch(_){} render(); window.scrollTo({top:0}); }
+view.addEventListener("click",e=>{
+  const fm=e.target.closest("[data-fm]"); if(fm){ fotoMes=fm.dataset.fm; return render(); }
+  const fo=e.target.closest("[data-foto]"); if(fo){ const f=S.fotos.find(x=>x.id===fo.dataset.foto); if(f) openFotoDetail(f); return; }
+  const el=e.target.closest("[data-go],[data-edit-res],[data-edit-g],[data-day],[data-pf],[data-edit-p],[data-like],[data-done],[data-edit-c],[data-edit-ct],[data-del-post]");
+  if(!el) return; const ds=el.dataset;
+  if(ds.go) return go(ds.go);
+  if(ds.editRes){ const r=S.reservas.find(x=>x.id===ds.editRes); return openForm({title:"Editar reserva",fields:RES_FIELDS,data:r,onInit:resInit,onSave:d=>save("reservas",r.id,d),onDelete:()=>remove("reservas",r.id)}); }
+  if(ds.editG){ const g=S.gastos.find(x=>x.id===ds.editG); return openForm({title:"Editar gasto",fields:G_FIELDS,data:g,onSave:d=>save("gastos",g.id,d),onDelete:()=>remove("gastos",g.id)}); }
+  if(ds.day) return editDay(ds.day);
+  if(ds.pf){ pFilter=ds.pf; return render(); }
+  if(ds.editP){ const p=S.passeios.find(x=>x.id===ds.editP); return openForm({title:"Editar passeio",fields:P_FIELDS,data:p,onSave:d=>save("passeios",p.id,d),onDelete:()=>remove("passeios",p.id)}); }
+  if(ds.like){ const p=S.passeios.find(x=>x.id===ds.like); const id=me||"eu"; const likes=new Set(p.likes||[]); likes.has(id)?likes.delete(id):(likes.add(id),confetti(el)); const {id:_,...rest}=p; return save("passeios",p.id,{...rest,likes:[...likes]}); }
+  if(ds.done){ const p=S.passeios.find(x=>x.id===ds.done); const {id:_,...rest}=p; if(p.status!=="feito") confetti(el); return save("passeios",p.id,{...rest,status:p.status==="feito"?"ideia":"feito"}); }
+  if(ds.editC){ const c=S.checklist.find(x=>x.id===ds.editC); return openForm({title:"Editar item",fields:CL_FIELDS,data:c,onSave:d=>save("checklist",c.id,d),onDelete:()=>remove("checklist",c.id)}); }
+  if(ds.editCt){ const c=S.contatos.find(x=>x.id===ds.editCt); return openForm({title:"Editar contato",fields:CT_FIELDS,data:c,onSave:d=>save("contatos",c.id,d),onDelete:()=>remove("contatos",c.id)}); }
+  if(ds.delPost){ return remove("mural",ds.delPost); }
+});
+view.addEventListener("change",e=>{
+  const cb=e.target.closest("[data-check]"); if(!cb) return;
+  const c=S.checklist.find(x=>x.id===cb.dataset.check); const {id:_,...rest}=c; if(cb.checked) confetti(cb);
+  save("checklist",c.id,{...rest,feito:cb.checked});
+});
+
+// ---------- conexão ----------
+const h=(location.hash||"").slice(1); if(["inicio","viagens","bilhetes","agenda","passeios","cuidados","desejos","fotos","mural"].includes(h)) tab=h;
+render();
+
+let renderQueued=false;
+function queueRender(){ if(renderQueued) return; renderQueued=true; requestAnimationFrame(()=>{renderQueued=false; render(); }); }
+
+(async function start(){
+  try{ me=localStorage.getItem(LS_EU)||"Gerson"; }catch(_){ me="Gerson"; }
+  names.Gerson="Gerson"; names.Bruna="Bruna";
+  let saved=null; try{ saved=JSON.parse(localStorage.getItem(LS_KEY)||"null"); }catch(_){}
+  loadData(saved&&saved.dados?saved.dados:SEED);
+  if(!saved) persist();
+  try{ await IDB.open(); Object.assign(PHOTOS, await IDB.all()); assets=localAssets; }catch(_){ assets=null; }
+  S.loaded=true; live=true; renderBanner(); render();
+  if("serviceWorker" in navigator && location.protocol.startsWith("http")){ try{ navigator.serviceWorker.register("sw.js"); }catch(_){} }
+})();
+})();
+</script>
+
+
+</body>
+</html>
